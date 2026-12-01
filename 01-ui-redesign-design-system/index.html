@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI redesign and design system · media production website</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07080C;color:#E8F1F2;font:400 15px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+.eb{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8593A0}
+h1{font:600 clamp(28px,4.6vw,44px)/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:12px 0}
+p{color:#A3AEB5;max-width:720px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:32px 0}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:border-color .15s,transform .15s}
+a.card:hover{border-color:rgba(30,242,154,.55);transform:translateY(-2px)}
+a.card b{display:block;font-size:17px;margin-bottom:6px}
+a.card span{color:#A3AEB5;font-size:13.5px}
+a.card em{display:block;font-style:normal;color:#5CFFB8;font-size:13px;margin-top:12px}
+h2{font:600 18px system-ui,sans-serif;margin:36px 0 14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.shots a{display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.shots img{display:block;width:100%;height:170px;object-fit:cover;object-position:top}
+</style></head>
+<body><main class="wrap">
+<h1>Redesign of a media production website</h1>
+<p>Four core screens (Create, Characters, Dialogues, Library), dark theme, desktop and phone. Brand, people and client data are replaced with sample data.</p>
+<div class="links">
+  <a class="card" href="design-system/"><b>Live design system</b><span>Colour and type tokens, components you can click: buttons, segmented controls, chips, a form with a live price dock, the render states, sheet, modal and toast.</span><em>Open →</em></a>
+  <a class="card" href="prototype/studio-redesign.html"><b>Clickable prototype</b><span>The full redesign with sample data and simulated server calls. Pick Image or Video, a preset, a character, a dialogue, then Generate.</span><em>Open →</em></a>
+  <a class="card" href="tokens-sheet.png"><b>One-page token sheet</b><span>The same system as a single image, for review.</span><em>Open →</em></a>
+</div>
+<h2>Screens</h2>
+<div class="shots">
+  <a href="screens/01-create-start.png"><img src="screens/01-create-start.png" alt="Create start"></a>
+  <a href="screens/02-create-presets.png"><img src="screens/02-create-presets.png" alt="Preset picker"></a>
+  <a href="screens/03-create-form-and-result.png"><img src="screens/03-create-form-and-result.png" alt="Form and result"></a>
+  <a href="screens/04-characters.png"><img src="screens/04-characters.png" alt="Characters"></a>
+  <a href="screens/05-character-editor.png"><img src="screens/05-character-editor.png" alt="Character editor"></a>
+  <a href="screens/06-dialogues.png"><img src="screens/06-dialogues.png" alt="Dialogues"></a>
+  <a href="screens/07-library.png"><img src="screens/07-library.png" alt="Library"></a>
+  <a href="screens/08-phone-start.png"><img src="screens/08-phone-start.png" alt="Phone start"></a>
+  <a href="screens/09-phone-form.png"><img src="screens/09-phone-form.png" alt="Phone form"></a>
+</div>
+</main></body></html>

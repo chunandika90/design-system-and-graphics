@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn carousel template system</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0f14;color:#e9ecf2;font:400 15px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px)}
+.k{color:#ff7a3d;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(28px,4.5vw,42px);font-weight:800;letter-spacing:-.02em;margin:10px 0}
+p{color:#9aa3b2;max-width:720px}
+p a,.links a{color:#ff9d6b}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid #2a3142;background:#151925;color:#cdd3de;border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:#ff7a3d;color:#fff}
+.viewer{display:grid;grid-template-columns:48px 1fr 48px;gap:12px;align-items:center}
+.viewer img{height:min(60vh,700px);max-width:100%;width:auto;aspect-ratio:4/5;object-fit:contain;display:block;margin:0 auto;border-radius:10px;border:1px solid #2a3142}
+.nav{height:48px;border-radius:50%;border:1px solid #2a3142;background:#151925;color:#e9ecf2;font-size:20px;cursor:pointer}
+.nav:disabled{opacity:.3;cursor:default}
+.count{text-align:center;color:#6c7586;font-size:13px;margin-top:10px}
+</style></head>
+<body><main class="wrap">
+<div class="k">Graphic design · visual system</div>
+<h1>LinkedIn carousel template system</h1>
+<p>One stylesheet, five layouts and two scripts that render HTML slides to 1200 × 1500 PNGs and a carousel PDF. Every slide below was made with it. Use the arrows or the ← → keys.</p>
+<div class="links"><a href="examples/takeover-carousel.pdf">Carousel PDF</a><a href="template/base.css">base.css</a><a href="template/layouts/cover.html">Cover layout (HTML)</a><a href="template/layouts/timeline.html">Timeline layout (HTML)</a></div>
+<div class="tabs" id="tabs"></div>
+<div class="viewer"><button class="nav" id="prev" aria-label="Previous slide">←</button><img id="slide" alt=""><button class="nav" id="next" aria-label="Next slide">→</button></div>
+<div class="count" id="count"></div>
+</main>
+<script>
+const POSTS={
+  'Takeover (3 slides)':['takeover-carousel-1','takeover-carousel-2','takeover-carousel-3'],
+  'Agent team (4 slides)':['agent-team-carousel-1','agent-team-carousel-2','agent-team-carousel-3','agent-team-carousel-4'],
+  'Agent team, single':['agent-team-single'],
+  'Career timeline':['career-timeline'],
+  'News vs practice':['news-vs-practice']
+};
+let post=Object.keys(POSTS)[0], i=0;
+const tabs=document.getElementById('tabs');
+function draw(){
+  const list=POSTS[post];
+  tabs.innerHTML=Object.keys(POSTS).map(k=>`<button aria-pressed="${k===post}">${k}</button>`).join('');
+  const img=document.getElementById('slide'); img.src='examples/'+list[i]+'.png'; img.alt=post+', slide '+(i+1);
+  document.getElementById('count').textContent=`${i+1} / ${list.length}`;
+  document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===list.length-1;
+}
+tabs.onclick=e=>{const b=e.target.closest('button'); if(!b) return; post=b.textContent; i=0; draw();};
+document.getElementById('prev').onclick=()=>{if(i>0){i--;draw();}};
+document.getElementById('next').onclick=()=>{if(i<POSTS[post].length-1){i++;draw();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('prev').click(); if(e.key==='ArrowRight')document.getElementById('next').click();});
+draw();
+</script>
+</body></html>

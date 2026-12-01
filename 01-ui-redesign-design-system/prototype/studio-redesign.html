@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#07080C}
+*{box-sizing:border-box}
+a{color:#5CFFB8}a:hover{color:#A5FFD8}
+button,input,select,textarea{font-family:inherit}
+::selection{background:rgba(30,242,154,.3)}
+:focus-visible{outline:2px solid rgba(30,242,154,.7);outline-offset:2px}
+::placeholder{color:#64707A}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;background:radial-gradient(900px 520px at 18% -8%,rgba(30,242,154,.12),transparent 60%),radial-gradient(700px 500px at 78% 8%,rgba(59,130,246,.16),transparent 60%),#07080C;color:#E8F1F2;font:400 13.5px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<aside style="flex:0 0 244px;position:sticky;top:0;height:100vh;align-self:flex-start;display:flex;flex-direction:column;gap:14px;padding:18px 14px;border-right:1px solid rgba(255,255,255,.065);background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,.004));overflow:auto">
+  <div style="display:flex;align-items:center;gap:10px;padding:0 4px">
+    <div style="width:32px;height:32px;border-radius:10px;background:#1EF29A;display:grid;place-items:center;color:#fff;font:700 15px Sora,sans-serif;box-shadow:0 0 22px -6px rgba(30,242,154,.85),inset 0 1px 0 rgba(255,255,255,.25)">M</div>
+    <div><div style="font:600 16px/1.1 Sora,sans-serif;letter-spacing:-.02em">Media Studio</div><div style="font:500 10px/1.3 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8593A0;margin-top:3px">Agency content studio</div></div>
+  </div>
+  <nav style="display:flex;flex-direction:column;gap:3px">
+    <div style="font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8593A0;padding:14px 13px 7px">Studio</div>
+    <sc-for list="{{ navAll }}" as="n" hint-placeholder-count="4">
+      <button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:11px;min-height:44px;padding:0 13px;border-radius:12px;border:1px solid {{ n.bd }};background:{{ n.bg }};color:{{ n.fg }};font:500 13.5px Inter,sans-serif;cursor:pointer;text-align:left;box-shadow:{{ n.sh }}" style-hover="color:#E8F1F2">
+        <span style="width:16px;text-align:center;font-size:11px;color:{{ n.ic2 }}">{{ n.ic }}</span><span style="flex:1">{{ n.l }}</span>
+        <sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span style="font:500 11px 'JetBrains Mono',monospace;color:#A3AEB5;background:rgba(255,255,255,.05);border-radius:6px;padding:2px 6px">{{ n.count }}</span></sc-if>
+      </button>
+    </sc-for>
+    <sc-if value="{{ hasSessions }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 13px 7px"><span style="font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8593A0">Sessions</span><button onClick="{{ newSession }}" aria-label="New session" style="width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#A3AEB5;cursor:pointer">+</button></div>
+      <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="1">
+        <button onClick="{{ s.open }}" style="display:flex;gap:9px;align-items:flex-start;padding:8px 13px;border:0;border-radius:10px;background:transparent;color:#E8F1F2;text-align:left;cursor:pointer" style-hover="background:rgba(255,255,255,.04)">
+          <span style="width:7px;height:7px;border-radius:50%;margin-top:6px;background:{{ s.dot }};box-shadow:0 0 10px {{ s.dot }}"></span>
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font:500 12.5px 'JetBrains Mono',monospace">{{ s.trx }}</span><span style="font:500 10.5px 'JetBrains Mono',monospace;color:#8593A0">{{ s.sub }}</span></span>
+        </button>
+      </sc-for>
+    </sc-if>
+    <sc-for list="{{ navMore }}" as="n" hint-placeholder-count="1">
+      <button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:11px;min-height:40px;padding:0 13px;border-radius:12px;border:1px solid transparent;background:transparent;color:#8593A0;font:500 13px Inter,sans-serif;cursor:pointer;text-align:left" style-hover="color:#A3AEB5"><span style="width:16px;text-align:center;font-size:11px">{{ n.ic }}</span>{{ n.l }}</button>
+    </sc-for>
+  </nav>
+  <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.065);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))">
+    <div style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font:600 11px Inter,sans-serif">SC</div>
+    <div style="min-width:0"><div style="font-weight:600;font-size:13px">Sample User</div><div style="font-size:11.5px;color:#8593A0">{{ roleLabel }} · Main group</div></div>
+  </div>
+</aside>
+</sc-if>
+
+<main style="flex:1;min-width:0;display:flex;flex-direction:column">
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+  <header style="position:sticky;top:0;z-index:20;background:rgba(7,8,12,.82);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.065)">
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px">
+      <div style="width:30px;height:30px;border-radius:9px;background:#1EF29A;display:grid;place-items:center;color:#fff;font:700 14px Sora,sans-serif;box-shadow:0 0 22px -6px rgba(30,242,154,.85)">M</div>
+      <div style="flex:1;font:600 15px Sora,sans-serif;letter-spacing:-.02em">{{ modTitle }}</div>
+      <button onClick="{{ toggleNav }}" aria-label="Menu" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font-size:16px;cursor:pointer">☰</button>
+    </div>
+    <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:3px;padding:4px 10px 12px">
+        <sc-for list="{{ navAll }}" as="n" hint-placeholder-count="4">
+          <button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:11px;min-height:46px;padding:0 13px;border-radius:12px;border:1px solid {{ n.bd }};background:{{ n.bg }};color:{{ n.fg }};font:500 14px Inter,sans-serif;cursor:pointer;text-align:left"><span style="width:16px;text-align:center;font-size:11px">{{ n.ic }}</span><span style="flex:1">{{ n.l }}</span></button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </header>
+</sc-if>
+
+<div style="flex:1;width:100%;max-width:1260px;margin:0 auto;padding:clamp(14px,2.6vw,28px)">
+
+<!-- ===== STUDIO: START ===== -->
+<sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Create · Start" style="display:flex;flex-direction:column;gap:22px;padding-top:clamp(8px,5vh,56px)">
+  <div><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8593A0">Create</div>
+  <h1 style="margin:8px 0 0;font:600 clamp(26px,4.4vw,40px)/1.1 Sora,sans-serif;letter-spacing:-.03em">What do you want to make?</h1></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+    <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="2">
+      <button onClick="{{ k.pick }}" style="position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(220px,34vh,340px);padding:22px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:#101116;color:#E8F1F2;text-align:left;cursor:pointer;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px -30px rgba(0,0,0,.7);transition:transform .2s,border-color .2s" style-hover="border-color:rgba(30,242,154,.55);transform:translateY(-2px)">
+        <span role="img" style="display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.55;background-image:url('{{ k.img }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span>
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.1) 20%,rgba(7,8,12,.94) 78%)"></span>
+        <span style="position:relative;font:600 26px Sora,sans-serif;letter-spacing:-.02em">{{ k.l }}</span>
+        <span style="position:relative;margin-top:6px;color:#C3CCD2;max-width:44ch">{{ k.d }}</span>
+        <span style="position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <span style="font:500 11px 'JetBrains Mono',monospace;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(7,8,12,.5)">from {{ k.from }}</span>
+          <span style="font:500 11px 'JetBrains Mono',monospace;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(7,8,12,.5)">{{ k.time }}</span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+  <sc-if value="{{ hasSessions }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8593A0">Pick up where you left off</div>
+      <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="1">
+        <button onClick="{{ s.open }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.065);background:rgba(255,255,255,.03);color:#E8F1F2;cursor:pointer;text-align:left" style-hover="border-color:rgba(255,255,255,.18)">
+          <span style="width:8px;height:8px;border-radius:50%;background:{{ s.dot }}"></span>
+          <span style="flex:1;min-width:0"><b style="font-weight:600">{{ s.title }}</b><span style="display:block;font:500 11px 'JetBrains Mono',monospace;color:#8593A0">{{ s.trx }} · {{ s.sub }}</span></span>
+          <span style="color:#5CFFB8;font-weight:600">Continue →</span>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+</section>
+</sc-if>
+
+<!-- ===== STUDIO: PRESETS ===== -->
+<sc-if value="{{ isPresets }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Create · Presets" style="display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+    <button onClick="{{ toStart }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="border-color:rgba(255,255,255,.2)">← Back</button>
+    <h1 style="margin:0;flex:1 1 200px;font:600 22px Sora,sans-serif;letter-spacing:-.02em">Pick a starting point for your {{ kindLower }}</h1>
+  </div>
+  <sc-if value="{{ hasCarry }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(30,242,154,.35);background:rgba(30,242,154,.08)"><span role="img" style="display:block;width:32px;height:32px;border-radius:50%;background-image:url('{{ personSrc }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span><span><b style="font-weight:600">{{ personName }}</b> is ready. They will be placed in the preset you pick.</span></div>
+  </sc-if>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+      <button onClick="{{ c.pick }}" style="min-height:38px;padding:0 13px;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:500 12.5px Inter,sans-serif;cursor:pointer">{{ c.l }}</button>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px">
+    <sc-for list="{{ presets }}" as="p" hint-placeholder-count="8">
+      <button onClick="{{ p.pick }}" style="display:flex;flex-direction:column;padding:0;border-radius:18px;border:1px solid rgba(255,255,255,.07);background:#101116;color:#E8F1F2;text-align:left;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s" style-hover="border-color:rgba(30,242,154,.55);transform:translateY(-2px)">
+        <span style="position:relative;display:block;aspect-ratio:4/5;background:linear-gradient(135deg,#1B1D26,#0B0C11)">
+          <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><span role="img" style="display:block;position:absolute;inset:0;width:100%;height:100%;background-image:url('{{ p.img }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span></sc-if>
+          <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;display:grid;place-items:center;font:600 34px Sora,sans-serif;color:rgba(255,255,255,.18)">+</span></sc-if>
+          <span style="position:absolute;left:8px;top:8px;font:500 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:rgba(7,8,12,.6);border:1px solid rgba(255,255,255,.14)">{{ p.objects }}</span>
+        </span>
+        <span style="display:flex;flex-direction:column;gap:4px;padding:12px 13px 13px">
+          <b style="font:600 13.5px Inter,sans-serif">{{ p.title }}</b>
+          <span style="font-size:12px;line-height:1.4;color:#A3AEB5">{{ p.desc }}</span>
+          <span style="margin-top:4px;font:500 11px 'JetBrains Mono',monospace;color:#5CFFB8">from {{ p.from }}</span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<!-- ===== STUDIO: FORM + RESULT ===== -->
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Create · Form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+    <div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;border:1px solid rgba(255,255,255,.065);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))">
+      <span style="flex:none;width:52px;height:52px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#1B1D26,#0B0C11);display:grid;place-items:center;color:#64707A;font-size:20px"><sc-if value="{{ presetHasImg }}" hint-placeholder-val="{{ true }}"><span role="img" style="display:block;width:100%;height:100%;background-image:url('{{ presetImg }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span></sc-if></span>
+      <span style="flex:1;min-width:0"><span style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8593A0">{{ kindLabel }} preset</span><b style="display:block;font:600 15px Sora,sans-serif;letter-spacing:-.01em">{{ presetTitle }}</b></span>
+      <button onClick="{{ toPresets }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="border-color:rgba(255,255,255,.2)">Change</button>
+    </div>
+
+    <!-- 1 who & what -->
+    <div style="padding:18px;border-radius:20px;border:1px solid rgba(255,255,255,.065);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.045);display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(30,242,154,.14);color:#5CFFB8;font:500 11px 'JetBrains Mono',monospace">1</span><h2 style="margin:0;flex:1;font:600 15px Sora,sans-serif">Who and what is in it</h2><span style="font:500 11px 'JetBrains Mono',monospace;color:#8593A0">{{ refCount }} of 3 images</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+          <span style="flex:none;width:60px;height:60px;border-radius:14px;overflow:hidden;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);display:grid;place-items:center;color:#64707A;font-size:20px"><sc-if value="{{ hasPerson }}" hint-placeholder-val="{{ false }}"><span role="img" style="display:block;width:100%;height:100%;background-image:url('{{ personSrc }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span></sc-if><sc-if value="{{ noPerson }}" hint-placeholder-val="{{ true }}">☺</sc-if></span>
+          <span style="flex:1 1 150px;min-width:0"><b style="font-weight:600">Person</b> <span style="color:#8593A0">· optional</span><span style="display:block;font-size:12px;color:#A3AEB5">{{ personLine }}</span></span>
+          <span style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-if value="{{ noPerson }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ toggleCharPanel }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(30,242,154,.45);background:rgba(30,242,154,.1);color:#5CFFB8;font:600 13px Inter,sans-serif;cursor:pointer">Characters</button>
+              <button onClick="{{ personFromLib }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">Library</button>
+              <button onClick="{{ personFromLib }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">Upload</button>
+            </sc-if>
+            <sc-if value="{{ hasPerson }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearPerson }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">Remove</button></sc-if>
+          </span>
+        </div>
+        <sc-if value="{{ charPanel }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.065);background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px">
+            <sc-if value="{{ pickingChar }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ charPills }}" as="c" hint-placeholder-count="3">
+                  <button onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 5px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="border-color:rgba(30,242,154,.55)"><span role="img" style="display:block;width:34px;height:34px;border-radius:50%;background-image:url('{{ c.src }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span>{{ c.name }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ pickingPhoto }}" hint-placeholder-val="{{ false }}">
+              <div style="font-weight:600">{{ charPickName }} · which photo?</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px">
+                <sc-for list="{{ charPhotos }}" as="ph" hint-placeholder-count="3">
+                  <button onClick="{{ ph.pick }}" style="position:relative;padding:0;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#101116;cursor:pointer" style-hover="border-color:#1EF29A"><span role="img" style="display:block;width:100%;height:100%;background-image:url('{{ ph.src }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span><span style="position:absolute;left:5px;bottom:5px;font:500 9.5px 'JetBrains Mono',monospace;padding:3px 5px;border-radius:5px;background:rgba(7,8,12,.7);color:#E8F1F2">{{ ph.label }}</span></button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+        <div style="height:1px;background:rgba(255,255,255,.05)"></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+          <span style="flex:none;width:60px;height:60px;border-radius:14px;overflow:hidden;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);display:grid;place-items:center;color:#64707A;font:500 10px 'JetBrains Mono',monospace"><sc-if value="{{ logo }}" hint-placeholder-val="{{ false }}"><img src="assets/logo-sample.svg" alt="Logo" style="width:100%;height:100%;object-fit:contain;padding:6px"></sc-if><sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}">LOGO</sc-if></span>
+          <span style="flex:1 1 150px;min-width:0"><b style="font-weight:600">Logo</b> <span style="color:#8593A0">· optional</span><span style="display:block;font-size:12px;color:#A3AEB5">PNG, JPEG, WebP or SVG, up to 12 MB</span></span>
+          <button onClick="{{ toggleLogo }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">{{ logoBtn }}</button>
+        </div>
+        <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+          <div style="height:1px;background:rgba(255,255,255,.05)"></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+            <span style="flex:none;width:60px;height:60px;border-radius:14px;overflow:hidden;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);display:grid;place-items:center;color:#64707A;font-size:16px"><sc-if value="{{ startImg }}" hint-placeholder-val="{{ false }}"><img src="assets/t-coffee-pour.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ noStartImg }}" hint-placeholder-val="{{ true }}">▣</sc-if></span>
+            <span style="flex:1 1 150px;min-width:0"><b style="font-weight:600">Start image</b> <span style="color:#8593A0">· optional</span><span style="display:block;font-size:12px;color:#A3AEB5">The video animates exactly this image. Does not count toward the 3.</span></span>
+            <button onClick="{{ toggleStart }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">{{ startBtn }}</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- 2 dialogue (video) -->
+    <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:18px;border-radius:20px;border:1px solid rgba(255,255,255,.065);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.045);display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(30,242,154,.14);color:#5CFFB8;font:500 11px 'JetBrains Mono',monospace">2</span><h2 style="margin:0;flex:1;font:600 15px Sora,sans-serif">What is said</h2><span style="color:#8593A0;font-size:12px">optional</span></div>
+      <sc-if value="{{ noDlg }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button onClick="{{ toggleDlgList }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(30,242,154,.45);background:rgba(30,242,154,.1);color:#5CFFB8;font:600 13px Inter,sans-serif;cursor:pointer">Saved dialogues</button>
+          <button onClick="{{ newDlgFromCreate }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">New dialogue</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ dlgList }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;border-radius:14px;border:1px solid rgba(255,255,255,.065);background:rgba(0,0,0,.25);max-height:260px;overflow:auto">
+          <sc-for list="{{ dlgRows }}" as="d" hint-placeholder-count="3">
+            <button onClick="{{ d.pick }}" style="display:flex;flex-direction:column;gap:2px;padding:11px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.04);background:transparent;color:#E8F1F2;text-align:left;cursor:pointer" style-hover="background:rgba(255,255,255,.04)"><b style="font-weight:600">{{ d.name }}</b><span style="font-size:12px;color:#A3AEB5">{{ d.meta }}</span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hasDlg }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.065);background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="font-weight:600;flex:1 1 140px">{{ dlgName }}</b><span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.1);color:#A3AEB5">{{ dlgLangLabel }}</span><span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.1);color:#A3AEB5">{{ dlgCapLabel }}</span></div>
+          <div style="font-size:14px;line-height:1.5;color:#E8F1F2">“{{ dlgText }}”</div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden"><span style="display:block;height:100%;width:{{ dlgFitPct }};background:{{ dlgFitColor }};border-radius:3px"></span></span><span style="font:500 11px 'JetBrains Mono',monospace;color:{{ dlgFitColor }}">{{ dlgFit }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
+            <button onClick="{{ toggleDlgList }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 12.5px Inter,sans-serif;cursor:pointer">Change</button>
+            <button onClick="{{ editDlgFromCreate }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 12.5px Inter,sans-serif;cursor:pointer">Edit</button>
+            <button onClick="{{ newDlgFromCreate }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 12.5px Inter,sans-serif;cursor:pointer">New</button>
+            <button onClick="{{ clearDlg }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:#A3AEB5;font:600 12.5px Inter,sans-serif;cursor:pointer">No dialogue</button>
+          </div>
+        </div>
+        <sc-if value="{{ dlgCaps }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+            <div><div style="font-size:12px;font-weight:500;color:#A3AEB5;margin-bottom:6px">Caption style</div>
+              <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02)"><sc-for list="{{ capStyleSeg }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="flex:1;min-height:40px;padding:0 6px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12px Inter,sans-serif;cursor:pointer">{{ o.l }}</button></sc-for></div></div>
+            <div><div style="font-size:12px;font-weight:500;color:#A3AEB5;margin-bottom:6px">Position</div>
+              <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02)"><sc-for list="{{ capPosSeg }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="flex:1;min-height:40px;padding:0 6px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12px Inter,sans-serif;cursor:pointer">{{ o.l }}</button></sc-for></div></div>
+          </div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:#A3AEB5;margin-bottom:6px"><span>Hook text · first 2.5 s, optional</span><span style="font-family:'JetBrains Mono',monospace">{{ hookCount }}/80</span></div>
+            <input value="{{ hook }}" onChange="{{ onHook }}" maxlength="80" placeholder="pov: you finally tried it" style="width:100%;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)"></div>
+        </sc-if>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- text -->
+    <div style="padding:18px;border-radius:20px;border:1px solid rgba(255,255,255,.065);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.045);display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(30,242,154,.14);color:#5CFFB8;font:500 11px 'JetBrains Mono',monospace">{{ nText }}</span><h2 style="margin:0;flex:1;font:600 15px Sora,sans-serif">{{ textLabel }}</h2><span style="color:#8593A0;font-size:12px">{{ textNeed }}</span></div>
+      <div style="font-size:12.5px;color:#A3AEB5">{{ textGuide }}</div>
+      <textarea value="{{ text }}" onChange="{{ onText }}" rows="4" placeholder="{{ textPh }}" style="width:100%;min-height:112px;padding:13px 14px;border-radius:14px;border:1px solid {{ textBd }};background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;line-height:1.5;resize:vertical;outline:none" style-focus="box-shadow:0 0 0 4px rgba(30,242,154,.12)"></textarea>
+      <sc-if value="{{ hasFieldErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="color:#FF5A5A;font-size:12.5px;font-weight:500">{{ fieldErr }}</div></sc-if>
+      <sc-if value="{{ hasRefusal }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="padding:14px;border-radius:14px;border:1px solid rgba(255,90,90,.35);background:rgba(255,90,90,.08);display:flex;flex-direction:column;gap:10px">
+          <div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FF5A5A">Not made · nothing was charged</div>
+          <div style="color:#E8F1F2">{{ refusalReason }}</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="color:#A3AEB5">Found:</span><mark style="background:rgba(255,90,90,.25);color:#FFD9D9;padding:2px 7px;border-radius:6px;font-weight:600">{{ refusalWord }}</mark>
+          <button onClick="{{ removeWord }}" style="min-height:40px;padding:0 13px;border-radius:10px;border:1px solid rgba(255,90,90,.45);background:rgba(255,90,90,.12);color:#FFD9D9;font:600 12.5px Inter,sans-serif;cursor:pointer">Remove “{{ refusalWord }}”</button></div>
+        </div>
+      </sc-if>
+      <button onClick="{{ demoRefuse }}" style="align-self:flex-start;padding:4px 0;border:0;background:transparent;color:#8593A0;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer;text-decoration:underline;text-underline-offset:3px">prototype: add a word the server refuses</button>
+    </div>
+
+    <!-- format -->
+    <div style="padding:18px;border-radius:20px;border:1px solid rgba(255,255,255,.065);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.045);display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(30,242,154,.14);color:#5CFFB8;font:500 11px 'JetBrains Mono',monospace">{{ nFormat }}</span><h2 style="margin:0;font:600 15px Sora,sans-serif">Format</h2></div>
+      <div><div style="font-size:12px;font-weight:500;color:#A3AEB5;margin-bottom:6px">Size</div>
+        <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02)"><sc-for list="{{ sizeSeg }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.pick }}" style="flex:1;min-height:44px;padding:2px 4px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12.5px Inter,sans-serif;cursor:pointer">{{ o.l }}<span style="display:block;font:400 10.5px Inter,sans-serif;opacity:.75">{{ o.sub }}</span></button></sc-for></div></div>
+      <sc-if value="{{ isImage }}" hint-placeholder-val="{{ true }}">
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:#A3AEB5;margin-bottom:6px"><span>Quality</span><sc-if value="{{ qLocked }}" hint-placeholder-val="{{ false }}"><span style="color:#E9A23B">Set by a Manager</span></sc-if></div>
+          <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02);opacity:{{ qOpacity }}"><sc-for list="{{ qualitySeg }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="flex:1;min-height:44px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12.5px Inter,sans-serif;cursor:pointer">{{ o.l }}</button></sc-for></div>
+          <sc-if value="{{ hasRefs }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:12px;color:#A3AEB5">With your own images added, the price is the same for every quality.</div></sc-if></div>
+      </sc-if>
+      <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+          <div><div style="font-size:12px;font-weight:500;color:#A3AEB5;margin-bottom:6px">Resolution</div>
+            <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02)"><sc-for list="{{ resSeg }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="flex:1;min-height:44px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12.5px Inter,sans-serif;cursor:pointer">{{ o.l }}</button></sc-for></div></div>
+          <div><div style="font-size:12px;font-weight:500;color:#A3AEB5;margin-bottom:6px">Length</div>
+            <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02)"><sc-for list="{{ lenSeg }}" as="o" hint-placeholder-count="5"><button onClick="{{ o.pick }}" style="flex:1;min-height:44px;padding:0 2px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12.5px Inter,sans-serif;cursor:pointer">{{ o.l }}</button></sc-for></div></div>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- dock -->
+    <div style="position:sticky;bottom:12px;z-index:6;padding:14px 14px 14px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.11);background:rgba(16,17,22,.88);backdrop-filter:blur(20px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px -18px rgba(0,0,0,.85);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px">
+      <div style="flex:1 1 200px;min-width:0">
+        <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8593A0">You'll get</div>
+        <div style="font-size:13px;color:#E8F1F2;text-wrap:pretty">{{ summary }}</div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px"><span style="font:600 22px Sora,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums">≈ {{ price }}</span><span style="font:500 11.5px 'JetBrains Mono',monospace;color:#A3AEB5">{{ eta }} · estimate</span></div>
+      </div>
+      <button onClick="{{ generate }}" style="flex:1 1 180px;min-height:54px;padding:0 22px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 15px Sora,sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 34px -12px rgba(30,242,154,.8);transition:transform .15s,box-shadow .15s" style-hover="transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 40px -10px rgba(30,242,154,.95)" style-active="transform:translateY(1px) scale(.99)">{{ genLabel }}</button>
+      <sc-if value="{{ isSuper }}" hint-placeholder-val="{{ false }}"><label style="flex:1 1 100%;display:flex;align-items:center;gap:8px;font-size:12px;color:#A3AEB5"><input type="checkbox" style="accent-color:#1EF29A;width:16px;height:16px"> Preview request before it is sent <span style="font:500 10px 'JetBrains Mono',monospace;color:#5CFFB8;border:1px solid rgba(92,255,184,.35);border-radius:6px;padding:2px 5px">SUPERADMIN</span></label></sc-if>
+    </div>
+  </div>
+
+  <!-- result column -->
+  <div ref="{{ resultRef }}" style="position:sticky;top:18px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:80px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+      <h2 style="margin:0;flex:1;font:600 17px Sora,sans-serif;letter-spacing:-.02em">Result</h2>
+      <sc-if value="{{ hasTrx }}" hint-placeholder-val="{{ false }}"><span style="font:500 11px 'JetBrains Mono',monospace;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.09);color:#A3AEB5">{{ trx }}</span></sc-if>
+      <button onClick="{{ newSession }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 12.5px Inter,sans-serif;cursor:pointer">New session</button>
+    </div>
+    <sc-if value="{{ noRuns }}" hint-placeholder-val="{{ true }}">
+      <div style="min-height:340px;display:grid;place-items:center;text-align:center;padding:28px;border-radius:20px;border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.02)">
+        <div><div style="width:92px;aspect-ratio:{{ ratioCss }};margin:0 auto 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(30,242,154,.18),rgba(255,255,255,.02))"></div>
+        <div style="font:600 15px Sora,sans-serif">Your {{ kindLower }} appears here</div><div style="margin-top:4px;color:#A3AEB5;max-width:34ch">The form stays as it is, so you can adjust and try again. Everything is saved to your Library.</div></div>
+      </div>
+    </sc-if>
+    <sc-for list="{{ runs }}" as="r" hint-placeholder-count="0">
+      <article style="padding:14px;border-radius:20px;border:1px solid {{ r.bd }};background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 30px 60px -30px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 150px;max-width:230px;position:relative;aspect-ratio:{{ r.ratioCss }};border-radius:14px;overflow:hidden;background:#0B0C11;align-self:flex-start">
+          <span role="img" style="display:block;position:absolute;inset:0;width:100%;height:100%;opacity:{{ r.imgOp }};filter:{{ r.imgFilter }};transition:opacity .6s,filter .6s;background-image:url('{{ r.img }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span>
+          <sc-if value="{{ r.isDone }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:8px;top:8px;font:500 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:rgba(7,8,12,.6);border:1px solid rgba(255,255,255,.14)">{{ r.tag }}</span></sc-if>
+          <sc-if value="{{ r.isBusy }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:auto 10px 10px;display:flex;flex-direction:column;gap:6px"><span style="font:500 11px 'JetBrains Mono',monospace;color:#E8F1F2">{{ r.elapsed }}</span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden"><span style="display:block;height:100%;width:{{ r.pct }};background:{{ r.barColor }};transition:width .8s linear"></span></span></span></sc-if>
+        </div>
+        <div style="flex:2 1 200px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <div><b style="font:600 14.5px Sora,sans-serif">{{ r.title }}</b><div style="font-size:12px;color:#A3AEB5">{{ r.sum }}</div>
+            <sc-if value="{{ isSuper }}" hint-placeholder-val="{{ false }}"><div style="margin-top:4px;font:500 10.5px 'JetBrains Mono',monospace;color:#5CFFB8">{{ r.model }} · Direct</div></sc-if></div>
+          <sc-if value="{{ r.isWorkingImage }}" hint-placeholder-val="{{ false }}"><div style="color:#E8F1F2;font-weight:500">Making your image…</div></sc-if>
+          <sc-if value="{{ r.showStages }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ r.stages }}" as="st" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:9px;color:{{ st.fg }};font-size:13px;font-weight:{{ st.w }}"><span style="width:16px;height:16px;border-radius:50%;display:grid;place-items:center;border:1px solid {{ st.bd }};background:{{ st.bg }};color:#07080C;font-size:9px;font-weight:700">{{ st.mark }}</span>{{ st.l }}</div></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ r.isWorking }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#A3AEB5">You can leave this page or start another one. It keeps going.</div></sc-if>
+          <sc-if value="{{ r.canCancel }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.cancel }}" style="align-self:flex-start;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 12.5px Inter,sans-serif;cursor:pointer">Cancel · refunded while in line</button></sc-if>
+          <sc-if value="{{ r.isLate }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:12px 14px;border-radius:14px;border:1px solid rgba(233,162,59,.4);background:rgba(233,162,59,.08);display:flex;flex-direction:column;gap:8px">
+              <b style="color:#E9A23B;font-weight:600">Still rendering at the provider</b>
+              <span style="font-size:12.5px;color:#C3CCD2">It has not failed and nothing new is charged. We look again every 5 minutes.</span>
+              <button onClick="{{ r.check }}" style="align-self:flex-start;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(233,162,59,.5);background:rgba(233,162,59,.14);color:#F6C97A;font:600 13px Inter,sans-serif;cursor:pointer">Check again</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ r.isCanceled }}" hint-placeholder-val="{{ false }}"><div style="color:#A3AEB5">Canceled · refunded</div></sc-if>
+          <sc-if value="{{ r.hasPosted }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;color:#38BDF8;font-weight:500"><span style="width:7px;height:7px;border-radius:50%;background:#38BDF8"></span>{{ r.posted }}</div></sc-if>
+          <sc-if value="{{ r.isDone }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto">
+              <sc-if value="{{ canPost }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.post }}" style="min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 13px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)">Post</button></sc-if>
+              <button onClick="{{ r.download }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="border-color:rgba(255,255,255,.2)">Download</button>
+              <sc-if value="{{ r.isImage }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.saveChar }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="border-color:rgba(255,255,255,.2)">Save as character</button></sc-if>
+              <sc-if value="{{ r.canUpres }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.upres }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="border-color:rgba(255,255,255,.2)">Render again at 1080p</button></sc-if>
+              <button onClick="{{ r.del }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid {{ r.delBd }};background:transparent;color:{{ r.delFg }};font:600 13px Inter,sans-serif;cursor:pointer">{{ r.delLabel }}</button>
+            </div>
+          </sc-if>
+        </div>
+      </article>
+    </sc-for>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button onClick="{{ goLibrary }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:#A3AEB5;font:600 12.5px Inter,sans-serif;cursor:pointer" style-hover="color:#E8F1F2">Open Library →</button></div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ===== CHARACTERS ===== -->
+<sc-if value="{{ isChars }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Characters" style="display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+    <div style="flex:1 1 280px"><h1 style="margin:0;font:600 26px Sora,sans-serif;letter-spacing:-.03em">Characters</h1><p style="margin:6px 0 0;color:#A3AEB5;max-width:62ch">Saved people for your group: a name, how they sound, and photos of the same person. Pick one in Create to keep the same face. Their voice description is added to every video they are in.</p></div>
+    <button onClick="{{ importMd }}" style="min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="border-color:rgba(255,255,255,.2)">Import .md</button>
+    <button onClick="{{ newChar }}" style="min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 13px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)">New character</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px">
+    <sc-for list="{{ charCards }}" as="c" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;border-radius:18px;border:1px solid rgba(255,255,255,.07);background:#101116;overflow:hidden">
+        <button onClick="{{ c.open }}" aria-label="{{ c.name }}" style="position:relative;display:block;padding:0;border:0;aspect-ratio:3/4;background:#0B0C11;cursor:pointer"><span role="img" style="display:block;position:absolute;inset:0;width:100%;height:100%;background-image:url('{{ c.src }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span><span style="position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(180deg,transparent,rgba(7,8,12,.92));text-align:left;color:#E8F1F2"><b style="display:block;font:600 14.5px Sora,sans-serif">{{ c.name }}</b><span style="font:500 10.5px 'JetBrains Mono',monospace;color:#C3CCD2">{{ c.meta }}</span></span></button>
+        <div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;color:#A3AEB5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.voice }}</span>
+        <button onClick="{{ c.use }}" style="min-height:44px;border-radius:12px;border:1px solid rgba(30,242,154,.45);background:rgba(30,242,154,.1);color:#5CFFB8;font:600 13px Inter,sans-serif;cursor:pointer" style-hover="background:rgba(30,242,154,.18)">Use in Create</button></div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<!-- ===== DIALOGUES ===== -->
+<sc-if value="{{ isDialogs }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Dialogues" style="display:flex;flex-direction:column;gap:16px;max-width:860px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+    <div style="flex:1 1 280px"><h1 style="margin:0;font:600 26px Sora,sans-serif;letter-spacing:-.03em">Dialogues</h1><p style="margin:6px 0 0;color:#A3AEB5;max-width:62ch">Saved lines for videos: what is said, in which language, and whether captions are burned in. Any character can speak any of them.</p></div>
+    <button onClick="{{ newDlg }}" style="min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 13px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)">New dialogue</button>
+  </div>
+  <input value="{{ dlgQ }}" onChange="{{ onDlgQ }}" maxlength="80" placeholder="Search by name, words or language" aria-label="Search dialogues" style="width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <sc-for list="{{ dlgPageRows }}" as="d" hint-placeholder-count="4">
+      <button onClick="{{ d.open }}" style="display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.065);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));color:#E8F1F2;text-align:left;cursor:pointer" style-hover="border-color:rgba(255,255,255,.18)">
+        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1 1 160px;font:600 14.5px Sora,sans-serif">{{ d.name }}</b><span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.1);color:#A3AEB5">{{ d.lang }}</span><span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.1);color:#A3AEB5">{{ d.cap }}</span><span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;border:1px solid rgba(30,242,154,.3);color:#5CFFB8">{{ d.secs }}</span></span>
+        <span style="color:#C3CCD2;font-size:13.5px">{{ d.text }}</span>
+      </button>
+    </sc-for>
+    <sc-if value="{{ dlgEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:32px;text-align:center;border-radius:18px;border:1px dashed rgba(255,255,255,.14);color:#A3AEB5">Nothing matches. Try another word, or press New dialogue.</div></sc-if>
+  </div>
+</section>
+</sc-if>
+
+<!-- ===== LIBRARY ===== -->
+<sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Library" style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+    <h1 style="margin:0;flex:1 1 160px;font:600 26px Sora,sans-serif;letter-spacing:-.03em">Library</h1>
+    <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.09);color:#A3AEB5">{{ libScope }}</span>
+    <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02)"><sc-for list="{{ viewSeg }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" style="min-height:38px;padding:0 14px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12.5px Inter,sans-serif;cursor:pointer">{{ o.l }}</button></sc-for></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <div style="display:flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.02)"><sc-for list="{{ typeSeg }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="min-height:40px;padding:0 14px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font:600 12.5px Inter,sans-serif;cursor:pointer">{{ o.l }}</button></sc-for></div>
+    <input value="{{ libQ }}" onChange="{{ onLibQ }}" placeholder="Search title, creator, transaction…" aria-label="Search library" style="flex:1 1 200px;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)">
+    <button onClick="{{ toggleNotPosted }}" aria-pressed="{{ notPosted }}" style="min-height:46px;padding:0 14px;border-radius:14px;border:1px solid {{ npBd }};background:{{ npBg }};color:{{ npFg }};font:600 13px Inter,sans-serif;cursor:pointer">Not posted yet</button>
+    <button onClick="{{ toggleMore }}" style="min-height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">{{ moreLabel }}</button>
+  </div>
+  <sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.065);background:rgba(255,255,255,.02)">
+      <sc-for list="{{ moreFilters }}" as="f" hint-placeholder-count="6">
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:500;color:#A3AEB5">{{ f.l }}<select style="min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#101116;color:#E8F1F2;font-size:13px"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label>
+      </sc-for>
+    </div>
+  </sc-if>
+  <div style="font:500 11.5px 'JetBrains Mono',monospace;color:#A3AEB5">{{ libStats }}</div>
+  <sc-if value="{{ libCards }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px">
+      <sc-for list="{{ libRows }}" as="it" hint-placeholder-count="8">
+        <div style="display:flex;flex-direction:column;border-radius:18px;border:1px solid rgba(255,255,255,.07);background:#101116;overflow:hidden">
+          <button onClick="{{ it.open }}" aria-label="Open {{ it.title }}" style="position:relative;display:block;padding:0;border:0;aspect-ratio:4/5;background:#0B0C11;cursor:pointer"><span role="img" style="display:block;position:absolute;inset:0;width:100%;height:100%;background-image:url('{{ it.img }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span>
+            <span style="position:absolute;left:8px;top:8px;font:500 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:rgba(7,8,12,.6);border:1px solid rgba(255,255,255,.14);color:#E8F1F2">{{ it.tag }}</span>
+            <sc-if value="{{ it.isPosted }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:8px;top:8px;font:500 9.5px 'JetBrains Mono',monospace;padding:5px 7px;border-radius:6px;background:rgba(56,189,248,.9);color:#04140A">➤ {{ it.posted }}</span></sc-if></button>
+          <div style="padding:11px 12px 12px;display:flex;flex-direction:column;gap:6px">
+            <b style="font:600 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.title }}</b>
+            <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#A3AEB5"><span style="font:500 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:6px;border:1px solid {{ it.qBd }};color:{{ it.qFg }}">{{ it.quality }}</span>{{ it.date }}</span>
+            <span style="font-size:12px;color:#8593A0">{{ it.by }} · {{ it.size }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ libTable }}" hint-placeholder-val="{{ false }}">
+    <div style="overflow-x:auto;border-radius:18px;border:1px solid rgba(255,255,255,.065)">
+      <table style="width:100%;min-width:680px;border-collapse:collapse;font-size:13px">
+        <thead><tr style="text-align:left;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8593A0"><th style="padding:12px 14px">Title</th><th style="padding:12px 14px">Type</th><th style="padding:12px 14px">Quality</th><th style="padding:12px 14px">Creator</th><th style="padding:12px 14px">Date</th><th style="padding:12px 14px">Size</th><th style="padding:12px 14px">Posted</th></tr></thead>
+        <tbody><sc-for list="{{ libRows }}" as="it" hint-placeholder-count="8"><tr onClick="{{ it.open }}" style="border-top:1px solid rgba(255,255,255,.05);cursor:pointer"><td style="padding:10px 14px;font-weight:600">{{ it.title }}</td><td style="padding:10px 14px;color:#A3AEB5">{{ it.tag }}</td><td style="padding:10px 14px;color:{{ it.qFg }}">{{ it.quality }}</td><td style="padding:10px 14px;color:#A3AEB5">{{ it.by }}</td><td style="padding:10px 14px;color:#A3AEB5">{{ it.date }}</td><td style="padding:10px 14px;font-family:'JetBrains Mono',monospace;color:#A3AEB5">{{ it.size }}</td><td style="padding:10px 14px;font-family:'JetBrains Mono',monospace">{{ it.posted }}</td></tr></sc-for></tbody>
+      </table>
+    </div>
+  </sc-if>
+  <sc-if value="{{ libEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;border-radius:18px;border:1px dashed rgba(255,255,255,.14)"><b style="font:600 15px Sora,sans-serif">No matching items</b><div style="color:#A3AEB5;margin-top:4px">Change the search or filters.</div></div></sc-if>
+  <div style="text-align:center;font:500 11.5px 'JetBrains Mono',monospace;color:#8593A0;padding:8px">{{ libShown }} · 48 per page</div>
+</section>
+</sc-if>
+</div>
+</main>
+
+<!-- ===== CHARACTER SHEET ===== -->
+<sc-if value="{{ charEdOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end">
+  <div onClick="{{ closeCharEd }}" style="position:absolute;inset:0;background:rgba(3,4,7,.62);backdrop-filter:blur(3px)"></div>
+  <div role="dialog" aria-label="Character" style="position:relative;width:min(480px,100%);height:100%;overflow:auto;background:#0B0C11;border-left:1px solid rgba(255,255,255,.08);padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:-30px 0 70px -20px rgba(0,0,0,.75)">
+    <div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1;font:600 20px Sora,sans-serif;letter-spacing:-.02em">{{ edTitle }}</h2><button onClick="{{ closeCharEd }}" aria-label="Close" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font-size:16px;cursor:pointer">×</button></div>
+    <sc-if value="{{ edRO }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#C3CCD2">Made by someone else in your group: you can use it, only they or a Manager can change it.</div></sc-if>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:#A3AEB5">Name<input value="{{ edName }}" onChange="{{ onEdName }}" disabled="{{ edRO }}" maxlength="80" placeholder="Nadia" style="min-height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)"></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:#A3AEB5">Voice · how they sound when they talk, accent included<textarea value="{{ edVoice }}" onChange="{{ onEdVoice }}" disabled="{{ edRO }}" rows="4" placeholder="Deep, slow and slightly raspy voice of a woman in her thirties, calm and practical" style="padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;line-height:1.5;resize:vertical;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)"></textarea><span style="font-weight:400">Added to every video with this character. The language comes from the dialogue.</span></label>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:12px;font-weight:500;color:#A3AEB5">Photos of the same person · the main one is used first in Create</span>
+      <sc-if value="{{ edCan }}" hint-placeholder-val="{{ true }}"><button onClick="{{ addPhoto }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 12.5px Inter,sans-serif;cursor:pointer">{{ addPhotoLabel }}</button></sc-if></div>
+      <sc-if value="{{ edNoPhotos }}" hint-placeholder-val="{{ false }}"><div style="padding:22px;text-align:center;border-radius:14px;border:1px dashed rgba(255,255,255,.14);color:#A3AEB5">No photo yet. Add the character's main photo first.</div></sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px">
+        <sc-for list="{{ edPhotos }}" as="ph" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:6px"><div style="position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid {{ ph.bd }}"><span role="img" style="display:block;width:100%;height:100%;background-image:url('{{ ph.src }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span><span style="position:absolute;left:6px;bottom:6px;font:500 9.5px 'JetBrains Mono',monospace;padding:3px 5px;border-radius:5px;background:rgba(7,8,12,.7)">{{ ph.label }}</span></div>
+          <sc-if value="{{ edCan }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:4px"><sc-if value="{{ ph.canMain }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ph.setMain }}" style="flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 12px Inter,sans-serif;cursor:pointer">Set main</button></sc-if><button onClick="{{ ph.del }}" style="flex:1;min-height:40px;border-radius:10px;border:1px solid {{ ph.delBd }};background:transparent;color:{{ ph.delFg }};font:600 12px Inter,sans-serif;cursor:pointer">{{ ph.delLabel }}</button></div></sc-if></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:auto;position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;background:linear-gradient(180deg,transparent,#0B0C11 30%)">
+      <sc-if value="{{ edCan }}" hint-placeholder-val="{{ true }}"><button onClick="{{ saveChar }}" disabled="{{ edBusy }}" style="flex:1 1 140px;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 14px Inter,sans-serif;cursor:pointer;opacity:{{ edBusyOp }};box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)">{{ edSaveLabel }}</button></sc-if>
+      <sc-if value="{{ edExisting }}" hint-placeholder-val="{{ false }}"><button onClick="{{ edUse }}" style="flex:1 1 140px;min-height:48px;border-radius:14px;border:1px solid rgba(30,242,154,.45);background:rgba(30,242,154,.1);color:#5CFFB8;font:600 14px Inter,sans-serif;cursor:pointer">Use in Create</button></sc-if>
+      <sc-if value="{{ edCanDelete }}" hint-placeholder-val="{{ false }}"><button onClick="{{ delChar }}" style="flex:1 1 100%;min-height:44px;border-radius:12px;border:1px solid {{ edDelBd }};background:transparent;color:#FF5A5A;font:600 13px Inter,sans-serif;cursor:pointer">{{ edDelLabel }}</button></sc-if>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== DIALOGUE EDITOR ===== -->
+<sc-if value="{{ dlgEdOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:14px">
+  <div onClick="{{ closeDlgEd }}" style="position:absolute;inset:0;background:rgba(3,4,7,.62);backdrop-filter:blur(3px)"></div>
+  <div role="dialog" aria-label="Dialogue" style="position:relative;width:min(540px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#0E0F14;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -20px rgba(0,0,0,.75)">
+    <div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1;font:600 20px Sora,sans-serif;letter-spacing:-.02em">{{ dTitle }}</h2><span style="font:500 10px 'JetBrains Mono',monospace;color:#8593A0;border:1px solid rgba(255,255,255,.09);border-radius:6px;padding:3px 6px">ESC</span></div>
+    <sc-if value="{{ dRO }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#C3CCD2">Made by someone else in your group: you can use it, only they or a Manager can change it.</div></sc-if>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:#A3AEB5">Name<input value="{{ dName }}" onChange="{{ onDName }}" disabled="{{ dRO }}" maxlength="80" placeholder="Break up advice" style="min-height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:#A3AEB5">Language spoken<select value="{{ dLang }}" onChange="{{ onDLang }}" disabled="{{ dRO }}" style="min-height:46px;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:#101116;color:#E8F1F2;font-size:14px"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="9"><option value="{{ l }}">{{ l }}</option></sc-for></select></label>
+    </div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:#A3AEB5"><span style="display:flex;justify-content:space-between"><span>Lines, word for word</span><span style="font-family:'JetBrains Mono',monospace">{{ dCount }}/600</span></span>
+      <textarea value="{{ dText }}" onChange="{{ onDText }}" disabled="{{ dRO }}" rows="5" maxlength="600" placeholder="You come to me with a love problem? My answer is always the same. Break up." style="padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;line-height:1.5;resize:vertical;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)"></textarea>
+      <span style="font-weight:400">One speaker: write the lines. More than one: start each row with the name, like Nadia: Good morning.</span></label>
+    <div style="padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.065);background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px"><span style="color:#E8F1F2;font-weight:600">{{ dSecs }}</span><span style="color:{{ dFitColor }}">{{ dFit }}</span></div>
+      <div style="height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:{{ dFitPct }};background:{{ dFitColor }};border-radius:3px;transition:width .2s"></div></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:10px;min-height:44px;color:#E8F1F2"><input type="checkbox" checked="{{ dCaps }}" onChange="{{ onDCaps }}" disabled="{{ dRO }}" style="accent-color:#1EF29A;width:18px;height:18px"> Captions: burn these lines into the video as subtitles</label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-if value="{{ dCan }}" hint-placeholder-val="{{ true }}"><button onClick="{{ saveDlg }}" disabled="{{ dBusy }}" style="flex:1 1 150px;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 14px Inter,sans-serif;cursor:pointer;opacity:{{ dBusyOp }};box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)">{{ dSaveLabel }}</button></sc-if>
+      <sc-if value="{{ dCanDelete }}" hint-placeholder-val="{{ false }}"><button onClick="{{ delDlg }}" style="min-height:48px;padding:0 16px;border-radius:14px;border:1px solid {{ dDelBd }};background:transparent;color:#FF5A5A;font:600 13px Inter,sans-serif;cursor:pointer">{{ dDelLabel }}</button></sc-if>
+      <button onClick="{{ closeDlgEd }}" style="min-height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">{{ dCloseLabel }}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== LIGHTBOX ===== -->
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:42;display:grid;place-items:center;padding:14px">
+  <div onClick="{{ closeLb }}" style="position:absolute;inset:0;background:rgba(3,4,7,.82);backdrop-filter:blur(6px)"></div>
+  <div role="dialog" aria-label="Library item" style="position:relative;width:min(900px,100%);max-height:calc(100vh - 28px);overflow:auto;display:flex;flex-wrap:wrap;background:#0E0F14;border:1px solid rgba(255,255,255,.1);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.75)">
+    <div style="flex:1 1 300px;position:relative;min-height:300px;background:#07080C;display:grid;place-items:center"><span role="img" style="display:block;width:100%;max-height:70vh;background-image:url('{{ lbImg }}');background-size:contain;background-position:center;background-repeat:no-repeat;min-height:300px;height:70vh"></span>
+      <button onClick="{{ lbPrev }}" aria-label="Previous" style="position:absolute;left:10px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(7,8,12,.6);color:#E8F1F2;cursor:pointer">←</button>
+      <button onClick="{{ lbNext }}" aria-label="Next" style="position:absolute;right:10px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(7,8,12,.6);color:#E8F1F2;cursor:pointer">→</button></div>
+    <div style="flex:1 1 280px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:10px"><div style="flex:1"><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8593A0">{{ lbKind }}</div><h2 style="margin:4px 0 0;font:600 19px Sora,sans-serif;letter-spacing:-.02em">{{ lbTitle }}</h2></div><button onClick="{{ closeLb }}" aria-label="Close" style="flex:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font-size:16px;cursor:pointer">×</button></div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px"><sc-for list="{{ lbMeta }}" as="m" hint-placeholder-count="5"><span style="color:#8593A0">{{ m.k }}</span><span>{{ m.v }}</span></sc-for></div>
+      <button onClick="{{ lbOpenTrx }}" style="display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid rgba(30,242,154,.4);background:rgba(30,242,154,.08);color:#E8F1F2;text-align:left;cursor:pointer" style-hover="background:rgba(30,242,154,.14)"><span style="flex:1"><span style="display:block;font:500 11px 'JetBrains Mono',monospace;color:#5CFFB8">{{ lbTrx }}</span>Open this session in Create</span><span style="color:#5CFFB8">→</span></button>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto">
+        <sc-if value="{{ canPost }}" hint-placeholder-val="{{ true }}"><button onClick="{{ lbPost }}" style="flex:1 1 100%;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)">{{ lbPostLabel }}</button></sc-if>
+        <sc-for list="{{ lbActions }}" as="a" hint-placeholder-count="3"><button onClick="{{ a.go }}" style="flex:1 1 120px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid {{ a.bd }};background:rgba(255,255,255,.04);color:{{ a.fg }};font:600 12.5px Inter,sans-serif;cursor:pointer">{{ a.l }}</button></sc-for>
+      </div>
+      <div style="font:500 10.5px 'JetBrains Mono',monospace;color:#8593A0">{{ lbPos }} · ← → to move, Esc to close</div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== POST ===== -->
+<sc-if value="{{ postOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:14px">
+  <div onClick="{{ closePost }}" style="position:absolute;inset:0;background:rgba(3,4,7,.7);backdrop-filter:blur(4px)"></div>
+  <div role="dialog" aria-label="Post" style="position:relative;width:min(480px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#0E0F14;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -20px rgba(0,0,0,.75)">
+    <sc-if value="{{ postPick }}" hint-placeholder-val="{{ true }}">
+      <div><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8593A0">Step 1 of 2</div><h2 style="margin:4px 0 0;font:600 20px Sora,sans-serif;letter-spacing:-.02em">Where should this go?</h2><div style="color:#A3AEB5;margin-top:2px">Nothing is selected for you. Tick the accounts you want.</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="4">
+          <button onClick="{{ a.toggle }}" role="checkbox" aria-checked="{{ a.on }}" style="display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border-radius:14px;border:1px solid {{ a.bd }};background:{{ a.bg }};color:#E8F1F2;text-align:left;cursor:pointer"><span style="width:22px;height:22px;border-radius:7px;display:grid;place-items:center;border:1.5px solid {{ a.boxBd }};background:{{ a.boxBg }};color:#03140C;font-size:12px;font-weight:800">{{ a.mark }}</span><span style="flex:1"><b style="font-weight:600">{{ a.platform }}</b><span style="display:block;font-size:12px;color:#A3AEB5">{{ a.handle }}</span></span></button>
+        </sc-for>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:#A3AEB5">Caption<textarea value="{{ postCaption }}" onChange="{{ onPostCaption }}" rows="3" maxlength="2200" placeholder="Write the caption that goes with the post" style="padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#E8F1F2;font-size:14px;line-height:1.5;resize:vertical;outline:none" style-focus="border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)"></textarea></label>
+      <div style="display:flex;gap:8px"><button onClick="{{ closePost }}" style="min-height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">Cancel</button>
+      <button onClick="{{ postReview }}" style="flex:1;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 14px Inter,sans-serif;cursor:pointer;opacity:{{ postReviewOp }};box-shadow:inset 0 1px 0 rgba(255,255,255,.35)">{{ postReviewLabel }}</button></div>
+    </sc-if>
+    <sc-if value="{{ postConfirm }}" hint-placeholder-val="{{ false }}">
+      <div><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8593A0">Step 2 of 2 · check</div><h2 style="margin:4px 0 0;font:600 20px Sora,sans-serif;letter-spacing:-.02em">{{ postQuestion }}</h2><div style="color:#E9A23B;margin-top:6px;font-weight:500">{{ postWarn }}</div></div>
+      <div style="display:flex;gap:12px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.065);background:rgba(0,0,0,.25)"><span role="img" style="display:block;width:64px;height:80px;border-radius:10px;background-image:url('{{ postImg }}');background-size:cover;background-position:center;background-repeat:no-repeat"></span><div style="min-width:0"><b style="font-weight:600">{{ postTitle }}</b><div style="font-size:12.5px;color:#A3AEB5;margin-top:4px">{{ postCaptionShown }}</div></div></div>
+      <div style="display:flex;gap:8px"><button onClick="{{ postBack }}" disabled="{{ postBusy }}" style="min-height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E8F1F2;font:600 13px Inter,sans-serif;cursor:pointer">Back</button>
+      <button onClick="{{ postSend }}" disabled="{{ postBusy }}" style="flex:1;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font:700 14px Inter,sans-serif;cursor:pointer;opacity:{{ postBusyOp }};box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)">{{ postSendLabel }}</button></div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:calc(100% - 28px);padding:12px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(22,23,30,.96);color:#E8F1F2;font-weight:500;box-shadow:0 20px 50px -14px rgba(0,0,0,.85)">{{ toast }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;creator&quot;,&quot;manager&quot;,&quot;admin&quot;,&quot;superadmin&quot;],&quot;default&quot;:&quot;manager&quot;,&quot;tsType&quot;:&quot;'creator'|'manager'|'admin'|'superadmin'&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;simulateLate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.resultRef = React.createRef();
+    const C = (id, name, voice, photos, mine) => ({ id, name, voice, photos, main: 0, mine });
+    this.state = {
+      wide: typeof window === 'undefined' ? true : window.innerWidth >= 900, navOpen: false,
+      mod: 'studio', step: 'start', kind: 'image', cat: 'All', presetId: null,
+      person: null, charPanel: false, charPick: null, logo: false, startImg: false,
+      text: '', size: '4:5', quality: 'Standard', res: '720p', len: 10,
+      dlgId: null, dlgList: false, capStyle: 'Word by word', capPos: 'Bottom', hook: '',
+      runs: [], refusal: null, fieldErr: '', trx: null, trxN: 8, armed: null, toast: '',
+      post: null, charEd: null, dlgEd: null, dlgQ: '', lb: null,
+      lib: { type: 'All', q: '', notPosted: false, more: false, view: 'Cards' },
+      chars: [
+        C('c1', 'Nadia', 'Warm, clear voice of a woman in her thirties, calm and practical', [{ src: 'assets/t-talking-head.jpg', label: 'Front' }], true),
+        C('c2', 'Sara', 'Bright, quick voice of a woman in her late twenties, friendly and a little teasing', [{ src: 'assets/s-ugc.jpg', label: 'Front' }], true),
+        C('c3', 'Maya', 'Soft, unhurried voice, speaks in short sentences', [{ src: 'assets/t-studio-portrait.jpg', label: 'Front' }], false)
+      ],
+      dlgs: [
+        { id: 'd1', name: 'Morning coffee', lang: 'Indonesian', text: 'Pagi-pagi jangan galau dulu. Ngopi dulu, baru mikir.', captions: true, mine: true },
+        { id: 'd2', name: 'Weekend sale', lang: 'English', text: 'Two days only. Everything on this shelf is twenty percent off.', captions: true, mine: true },
+        { id: 'd3', name: 'Saving tip', lang: 'Mandarin · Malaysia', text: '每个月先存钱，再花钱。就这么简单。', captions: false, mine: false },
+        { id: 'd4', name: 'Product intro', lang: 'Malay', text: 'Ini bukan serum biasa. Cuba sekali, mesti nak lagi.', captions: true, mine: true }
+      ],
+      libItems: [
+        ['Barista review', 'video', 'assets/t-barista-serve.jpg', '10s · 9:16', 'T261121-0007', 'Standard', 'Nov 21', '8.6 MB', 0],
+        ['Iced coffee pour', 'image', 'assets/t-coffee-pour.jpg', 'Image · 4:5', 'T261121-0007', 'Standard', 'Nov 20', '320 KB', 2],
+        ['Street food night', 'video', 'assets/t-street-food.jpg', '15s · 9:16', 'T261119-0004', 'High', 'Nov 19', '14.2 MB', 0],
+        ['Studio portrait', 'image', 'assets/t-studio-portrait.jpg', 'Image · 4:5', 'T261119-0003', 'High', 'Nov 19', '410 KB', 1],
+        ['Product review', 'video', 'assets/t-ugc-review.jpg', '10s · 9:16', 'T261118-0002', 'Standard', 'Nov 18', '7.9 MB', 0],
+        ['Sneaker orbit', 'image', 'assets/t-sneaker-orbit.jpg', 'Image · 1:1', 'T261118-0002', 'Draft', 'Nov 18', '280 KB', 0],
+        ['Serum splash', 'image', 'assets/t-skincare-splash.jpg', 'Image · 4:5', 'T261117-0001', 'Standard', 'Nov 17', '300 KB', 0],
+        ['Live selling clip', 'video', 'assets/t-live-selling.jpg', '5s · 9:16', 'T261117-0001', 'Draft', 'Nov 17', '3.1 MB', 3]
+      ].map((a, i) => ({ id: 'L' + i, title: a[0], kind: a[1], img: a[2], tag: a[3], trx: a[4], quality: a[5], date: a[6], size: a[7], posted: a[8], by: i % 3 === 2 ? 'Team member' : 'Sample User' }))
+    };
+  }
+  PRESETS = [
+    ['i0', 'image', 'No preset', 'Start from a blank page with your own words.', '', 'All', 0],
+    ['i1', 'image', 'Studio portrait', 'Clean headshot with soft studio light.', 'assets/t-studio-portrait.jpg', 'People', 1],
+    ['i2', 'image', 'Coffee pour', 'Close product shot with a slow pour.', 'assets/t-coffee-pour.jpg', 'Food', 1],
+    ['i3', 'image', 'Skincare splash', 'Bottle with water splash on a bright set.', 'assets/t-skincare-splash.jpg', 'Product', 1],
+    ['i4', 'image', 'Perfume mist', 'Glass bottle in a fine mist, moody light.', 'assets/t-perfume-mist.jpg', 'Product', 1],
+    ['i5', 'image', 'Sneaker orbit', 'Floating shoe on a seamless backdrop.', 'assets/t-sneaker-orbit.jpg', 'Product', 1],
+    ['i6', 'image', 'Realistic', 'Natural photo look for any subject.', 'assets/s-real.jpg', 'Styles', 2],
+    ['i7', 'image', 'Studio product', 'Product on a clean studio surface.', 'assets/s-studio.jpg', 'Styles', 2],
+    ['v0', 'video', 'No preset', 'Start from a blank page with your own words.', '', 'All', 0],
+    ['v1', 'video', 'Morning coffee story', 'Holding a coffee by the window, chatting to camera.', 'assets/t-coffee-pour.jpg', 'UGC', 1],
+    ['v2', 'video', 'Talking head', 'One person speaks straight to camera.', 'assets/t-talking-head.jpg', 'People', 1],
+    ['v3', 'video', 'Podcast duo', 'Two people at microphones, mid-conversation.', 'assets/t-podcast-duo.jpg', 'People', 2],
+    ['v4', 'video', 'UGC review', 'Handheld product review, casual and close.', 'assets/t-ugc-review.jpg', 'UGC', 2],
+    ['v5', 'video', 'Barista serve', 'A barista hands the drink across the bar.', 'assets/t-barista-serve.jpg', 'Food', 1],
+    ['v6', 'video', 'Street food', 'Night market stall, steam and neon.', 'assets/t-street-food.jpg', 'Food', 1],
+    ['v7', 'video', 'Live selling', 'Host presents a product to a live audience.', 'assets/t-live-selling.jpg', 'Product', 2],
+    ['v8', 'video', 'Cinematic', 'Film look with shallow depth and slow moves.', 'assets/s-cine.jpg', 'Styles', 2],
+    ['v9', 'video', 'UGC', 'Phone-shot look, natural and unpolished.', 'assets/s-ugc.jpg', 'Styles', 2]
+  ].map(a => ({ id: a[0], kind: a[1], title: a[2], desc: a[3], img: a[4], cat: a[5], objects: a[6] }));
+  LANGS = ['English', 'Indonesian', 'Malay', 'Filipino', 'Mandarin · Mainland China', 'Mandarin · Taiwan', 'Mandarin · Malaysia', 'Mandarin · Singapore', 'Cantonese · Hong Kong'];
+  STAGES = ['Waiting in line', 'Making the first frame', 'Rendering the video', 'Adding the voice', 'Adding captions', 'Finishing up'];
+  ACCOUNTS = [['TikTok', '@samplebrand.id'], ['Instagram', '@samplebrand'], ['Facebook Page', 'Sample Brand'], ['Threads', '@samplebrand']];
+  RATE = { '480p': 0.1177, '720p': 0.2647, '1080p': 0.6518 };
+  REFUSE = 'The studio never makes content that promises guaranteed results or breaks platform rules, in any mode. Change the prompt and try again.';
+
+  componentDidMount() {
+    this._rs = () => this.setState({ wide: window.innerWidth >= 900 });
+    this._key = e => {
+      const s = this.state;
+      if (e.key === 'Escape') {
+        if (s.post) this.setState({ post: null }); else if (s.dlgEd) this.setState({ dlgEd: null });
+        else if (s.charEd) this.setState({ charEd: null }); else if (s.lb) this.setState({ lb: null });
+        else if (s.navOpen) this.setState({ navOpen: false });
+      } else if (s.lb && !s.post && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) this.lbMove(e.key === 'ArrowRight' ? 1 : -1);
+    };
+    window.addEventListener('resize', this._rs); window.addEventListener('keydown', this._key);
+    this._t = setInterval(() => this.tick(), 800);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); window.removeEventListener('keydown', this._key); clearInterval(this._t); clearTimeout(this._tt); }
+
+  lvl() { return ['creator', 'manager', 'admin', 'superadmin'].indexOf(this.props.role ?? 'manager'); }
+  toast(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+  arm(key, fn) { if (this.state.armed === key) { this.setState({ armed: null }); fn(); } else { this.setState({ armed: key }); setTimeout(() => this.state.armed === key && this.setState({ armed: null }), 3000); } }
+  secs(t) { return Math.max(1, Math.round((t || '').length / 15)); }
+  preset() { return this.PRESETS.find(p => p.id === this.state.presetId) || this.PRESETS[0]; }
+  price() {
+    const s = this.state;
+    if (s.kind === 'image') return (s.person || s.logo) ? 0.05 : { Draft: 0.02, Standard: 0.03, High: 0.08 }[s.quality];
+    return s.len * this.RATE[s.res] + (s.startImg ? 0 : 0.03);
+  }
+  ratioCss(r) { return r.replace(':', ' / '); }
+  go(mod) { this.setState({ mod, navOpen: false, ...(mod === 'studio' && this.state.mod === 'studio' ? {} : {}) }); if (typeof window !== 'undefined') window.scrollTo(0, 0); }
+
+  tick() {
+    const s = this.state; if (!s.runs.some(r => r.status === 'working')) return;
+    const late = this.props.simulateLate ?? true; const added = [];
+    const runs = s.runs.map(r => {
+      if (r.status !== 'working') return r;
+      const t = r.ticks + 1; let n = { ...r, ticks: t };
+      if (r.kind === 'image') { if (t >= 5) n.status = 'done'; }
+      else { n.stage = Math.floor(t / 3); if (late && !r.lateDone && n.stage >= 3) n.status = 'late'; else if (n.stage >= 6) n.status = 'done'; }
+      if (n.status === 'done') added.push({ id: 'L' + r.id, title: r.title, kind: r.kind, img: r.img, tag: r.tag, trx: s.trx, quality: r.quality, date: 'Today', size: r.kind === 'video' ? '7.4 MB' : '340 KB', posted: 0, by: 'Sample User' });
+      return n;
+    });
+    this.setState({ runs, libItems: [...added, ...s.libItems] });
+  }
+  generate() {
+    const s = this.state, p = this.preset();
+    if (p.objects === 0 && !s.text.trim()) return this.setState({ fieldErr: 'Write a few words first so we know what to make.', refusal: null });
+    const m = s.text.match(/guaranteed|sure-win/i);
+    if (m) return this.setState({ refusal: { word: m[0] }, fieldErr: '' });
+    const v = s.kind === 'video', n = s.trxN, trx = s.trx || 'T261121-000' + n;
+    const run = { id: Date.now(), kind: s.kind, title: p.title, img: p.img || (v ? 'assets/s-cine.jpg' : 'assets/s-real.jpg'), ratio: s.size, quality: v ? s.res : s.quality,
+      tag: v ? s.len + 's · ' + s.size : 'Image · ' + s.size, sum: this.summary(), status: 'working', stage: 0, ticks: 0, lateDone: false, posted: '', res: s.res, hasDlg: !!s.dlgId };
+    this.setState({ runs: [run, ...s.runs], trx, trxN: s.trx ? n : n + 1, refusal: null, fieldErr: '', charPanel: false, dlgList: false });
+    setTimeout(() => { const el = this.resultRef.current; if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' }); }, 60);
+  }
+  summary() {
+    const s = this.state, d = s.dlgs.find(x => x.id === s.dlgId), bits = [];
+    bits.push(s.kind === 'image' ? `1 image, ${s.size}, ${s.quality}` : `1 video, ${s.len} s at ${s.res}, ${s.size}`);
+    if (s.person) bits.push('with ' + s.person.name);
+    if (s.logo) bits.push('your logo');
+    if (s.kind === 'video' && d) bits.push(`says “${d.name}”` + (d.captions ? `, ${s.capStyle.toLowerCase()} captions` : ''));
+    return bits.join(' · ');
+  }
+  useChar(c) {
+    const ph = c.photos[c.main] || c.photos[0]; if (!ph) return this.toast('Add a photo to this character first');
+    const s = this.state, has = !!s.presetId;
+    this.setState({ person: { name: c.name, src: ph.src }, charEd: null, mod: 'studio', step: has ? 'form' : 'presets', charPanel: false, navOpen: false });
+    this.toast(c.name + (has ? ' added to your form' : ' is ready: pick a preset'));
+  }
+  lbList() {
+    const f = this.state.lib, q = f.q.toLowerCase();
+    return this.state.libItems.filter(i => (f.type === 'All' || (f.type === 'Video') === (i.kind === 'video')) && (!f.notPosted || !i.posted) && (!q || (i.title + i.by + i.trx).toLowerCase().includes(q)));
+  }
+  lbMove(d) { const l = this.lbList(), i = l.findIndex(x => x.id === this.state.lb); if (l.length) this.setState({ lb: l[(i + d + l.length) % l.length].id }); }
+  openPost(target) { this.setState({ post: { step: 'pick', sel: {}, caption: '', busy: false, ...target } }); }
+
+  renderVals() {
+    const s = this.state, L = this.lvl(), set = o => this.setState(o), p = this.preset();
+    const isVideo = s.kind === 'video', onC = 'rgba(255,255,255,.09)', dlg = s.dlgs.find(d => d.id === s.dlgId);
+    const seg = (opts, cur, pick, subs) => opts.map((l, i) => ({ l, sub: subs ? subs[i] : '', bg: l === cur ? 'rgba(255,255,255,.1)' : 'transparent', fg: l === cur ? '#E8F1F2' : '#A3AEB5', pick: () => pick(l) }));
+    const chip = on => ({ bd: on ? 'rgba(30,242,154,.55)' : 'rgba(255,255,255,.09)', bg: on ? 'rgba(30,242,154,.14)' : 'rgba(255,255,255,.04)', fg: on ? '#E8F1F2' : '#A3AEB5' });
+    const nav = (k, ic, l, count) => { const on = s.mod === k; return { ic, l, count, hasCount: !!count, bd: on ? 'rgba(255,255,255,.09)' : 'transparent', bg: on ? 'linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.015))' : 'transparent', fg: on ? '#E8F1F2' : '#A3AEB5', ic2: on ? '#5CFFB8' : '#8593A0', sh: on ? 'inset 2px 0 0 #1EF29A' : 'none', go: () => { if (k === 'studio' && s.mod === 'studio') set({ step: 'start' }); this.go(k); } }; };
+    const running = s.runs.filter(r => r.status === 'working' || r.status === 'late').length;
+    const oos = l => ({ ic: '·', l, go: () => this.toast(l + ' is outside this redesign') });
+    const secsD = dlg ? this.secs(dlg.text) : 0, fitOk = secsD <= s.len;
+    const sizes = isVideo ? ['9:16', '16:9'] : ['9:16', '4:5', '1:1', '16:9'], sizeSub = { '9:16': 'phone', '16:9': 'wide', '1:1': 'square', '4:5': 'feed' };
+    const cats = ['All', ...new Set(this.PRESETS.filter(x => x.kind === s.kind && x.cat !== 'All').map(x => x.cat))];
+    const sessions = s.trx ? [{ trx: s.trx, title: p.title, dot: running ? '#1EF29A' : '#38BDF8', sub: (isVideo ? 'Video' : 'Image') + ' · ' + (running ? 'Rendering' : s.runs.length + (s.runs.length === 1 ? ' run' : ' runs')), open: () => { set({ step: 'form' }); this.go('studio'); } }] : [];
+    const ed = s.charEd, de = s.dlgEd, po = s.post, edCan = !!ed && !ed.ro, dCan = !!de && !de.ro;
+    const lbl = this.lbList(), lbItem = s.libItems.find(i => i.id === s.lb), qCol = q => ({ Draft: '#94A3B8', Standard: '#8FB0FF', High: '#5CFFB8' }[q] || '#A3AEB5');
+    const selAcc = po ? this.ACCOUNTS.filter(a => po.sel[a[0]]) : [], nSel = selAcc.length;
+    const deSecs = de ? this.secs(de.text) : 0, deFit = !de || !de.fromCreate || deSecs <= s.len;
+    const delDlgKey = 'dlg', delCharKey = 'char';
+
+    return {
+      wide: s.wide, narrow: !s.wide, navOpen: s.navOpen, toggleNav: () => set({ navOpen: !s.navOpen }),
+      roleLabel: ['Creator', 'Manager', 'Admin', 'Superadmin'][L], isSuper: L >= 3, canPost: L >= 1,
+      modTitle: { studio: 'Create', chars: 'Characters', dialogs: 'Dialogues', library: 'Library' }[s.mod],
+      navAll: [nav('studio', '▶', 'Studio', running || ''), nav('chars', '☺', 'Characters'), nav('dialogs', '❝', 'Dialogues'), nav('library', '▣', 'Library', s.libItems.length)],
+      navMore: [oos('Help'), ...(L >= 1 ? [oos('Distribution'), oos('Catalog'), oos('Costs'), oos('Team')] : [])],
+      hasSessions: sessions.length > 0, sessions,
+      newSession: () => { set({ step: 'start', presetId: null, person: null, logo: false, startImg: false, text: '', dlgId: null, hook: '', runs: [], trx: null, refusal: null, fieldErr: '' }); this.go('studio'); },
+      isStart: s.mod === 'studio' && s.step === 'start', isPresets: s.mod === 'studio' && s.step === 'presets', isForm: s.mod === 'studio' && s.step === 'form',
+      isChars: s.mod === 'chars', isDialogs: s.mod === 'dialogs', isLibrary: s.mod === 'library',
+      kinds: [
+        { l: 'Image', d: 'Photo, poster or product shot. Add a character, product photo or logo.', img: 'assets/t-studio-portrait.jpg', from: '$0.02', time: 'about 20 s', pick: () => set({ kind: 'image', step: 'presets', cat: 'All', size: '4:5' }) },
+        { l: 'Video', d: 'A short clip from a preset. Add a person, what they say, then pick length and size.', img: 'assets/t-talking-head.jpg', from: '$0.62', time: 'about 3 min', pick: () => set({ kind: 'video', step: 'presets', cat: 'All', size: '9:16' }) }
+      ],
+      kindLower: s.kind, kindLabel: isVideo ? 'Video' : 'Image', isVideo, isImage: !isVideo,
+      toStart: () => set({ step: 'start' }), toPresets: () => set({ step: 'presets' }),
+      hasCarry: !!s.person, personName: s.person ? s.person.name : '', personSrc: s.person ? s.person.src : '',
+      cats: cats.map(c => ({ l: c, ...chip(c === s.cat), pick: () => set({ cat: c }) })),
+      presets: this.PRESETS.filter(x => x.kind === s.kind && (s.cat === 'All' || x.cat === s.cat)).map(x => ({ ...x, hasImg: !!x.img, noImg: !x.img, objects: x.objects ? x.objects + (x.objects === 1 ? ' object' : ' objects') : 'blank', from: isVideo ? '$0.62' : '$0.02',
+        pick: () => { set({ presetId: x.id, step: 'form', refusal: null, fieldErr: '' }); window.scrollTo(0, 0); } })),
+      presetTitle: p.title, presetImg: p.img, presetHasImg: !!p.img,
+      refCount: (s.person ? 1 : 0) + (s.logo ? 1 : 0), hasRefs: !!(s.person || s.logo),
+      hasPerson: !!s.person, noPerson: !s.person, personLine: s.person ? s.person.name + ' · keeps the same face' : 'Keeps the same face in every result',
+      charPanel: s.charPanel && !s.person, pickingChar: !s.charPick, pickingPhoto: !!s.charPick,
+      toggleCharPanel: () => set({ charPanel: !s.charPanel, charPick: null }),
+      charPills: s.chars.filter(c => c.photos.length).map(c => ({ name: c.name, src: c.photos[c.main].src, pick: () => c.photos.length > 1 ? set({ charPick: c.id }) : set({ person: { name: c.name, src: c.photos[0].src }, charPanel: false }) })),
+      charPickName: (s.chars.find(c => c.id === s.charPick) || {}).name || '',
+      charPhotos: ((s.chars.find(c => c.id === s.charPick) || {}).photos || []).map((ph, i, a) => ({ ...ph, label: (i === (s.chars.find(c => c.id === s.charPick).main) ? '★ ' : '') + ph.label, pick: () => set({ person: { name: s.chars.find(c => c.id === s.charPick).name, src: ph.src }, charPanel: false, charPick: null }) })),
+      personFromLib: () => set({ person: { name: 'Studio portrait', src: 'assets/t-studio-portrait.jpg' }, charPanel: false }),
+      clearPerson: () => set({ person: null }),
+      logo: s.logo, noLogo: !s.logo, logoBtn: s.logo ? 'Remove' : 'Upload', toggleLogo: () => set({ logo: !s.logo }),
+      startImg: s.startImg, noStartImg: !s.startImg, startBtn: s.startImg ? 'Remove' : 'Add', toggleStart: () => set({ startImg: !s.startImg }),
+      noDlg: !dlg, hasDlg: !!dlg && !s.dlgList, dlgList: s.dlgList, toggleDlgList: () => set({ dlgList: !s.dlgList }),
+      dlgRows: s.dlgs.map(d => ({ name: d.name, meta: `${d.lang} · ${d.captions ? 'captions' : 'no captions'} · ≈ ${this.secs(d.text)} s · ${d.text}`, pick: () => set({ dlgId: d.id, dlgList: false }) })),
+      dlgName: dlg ? dlg.name : '', dlgText: dlg ? dlg.text : '', dlgLangLabel: dlg ? dlg.lang : '', dlgCapLabel: dlg && dlg.captions ? 'captions on' : 'no captions', dlgCaps: !!dlg && dlg.captions && !s.dlgList,
+      dlgFit: dlg ? (fitOk ? `≈ ${secsD} s to say · fits ${s.len} s` : `≈ ${secsD} s to say · longer than ${s.len} s`) : '', dlgFitPct: Math.min(100, Math.round(secsD / s.len * 100)) + '%', dlgFitColor: fitOk ? '#38BDF8' : '#E9A23B',
+      clearDlg: () => set({ dlgId: null }),
+      newDlgFromCreate: () => set({ dlgEd: { id: null, name: '', lang: 'English', text: '', captions: true, ro: false, fromCreate: true } }),
+      editDlgFromCreate: () => dlg && set({ dlgEd: { ...dlg, ro: !(dlg.mine || L >= 1), fromCreate: true } }),
+      capStyleSeg: seg(['Word by word', 'Full sentences', 'Podcast'], s.capStyle, v => set({ capStyle: v, capPos: v === 'Podcast' ? 'Middle' : s.capPos })),
+      capPosSeg: seg(['Top', 'Middle', 'Bottom'], s.capPos, v => set({ capPos: v })),
+      hook: s.hook, hookCount: s.hook.length, onHook: e => set({ hook: e.target.value }),
+      nText: isVideo ? '3' : '2', nFormat: isVideo ? '4' : '3',
+      textLabel: isVideo ? 'Describe the scene' : 'Describe the picture', textNeed: p.objects === 0 ? 'needed' : 'optional',
+      textGuide: isVideo ? (dlg ? 'Only the place and the action. The spoken lines come from the dialogue above.' : 'Say where it happens and what moves: the place, the action, the mood.') : 'Say what we should see: who or what, where, and the light. Your words are used exactly as written.',
+      textPh: isVideo ? 'e.g. by a sunny window in a small cafe, he lifts the cup and smiles at the camera' : 'e.g. holding an iced latte at a window seat, soft morning light, shallow background',
+      text: s.text, onText: e => set({ text: e.target.value, fieldErr: '', refusal: s.refusal && new RegExp(s.refusal.word, 'i').test(e.target.value) ? s.refusal : null }),
+      textBd: s.refusal || s.fieldErr ? 'rgba(255,90,90,.6)' : onC,
+      hasFieldErr: !!s.fieldErr, fieldErr: s.fieldErr, hasRefusal: !!s.refusal, refusalReason: this.REFUSE, refusalWord: s.refusal ? s.refusal.word : '',
+      removeWord: () => set({ text: s.text.replace(new RegExp('\\s*' + s.refusal.word, 'ig'), '').trim(), refusal: null }),
+      demoRefuse: () => set({ text: (s.text ? s.text + ' ' : 'This serum is ') + 'guaranteed' }),
+      sizeSeg: seg(sizes, s.size, v => set({ size: v }), sizes.map(x => sizeSub[x])),
+      qLocked: L === 0, qOpacity: L === 0 ? 0.5 : 1, qualitySeg: seg(['Draft', 'Standard', 'High'], s.quality, v => L > 0 && set({ quality: v })),
+      resSeg: seg(['480p', '720p', '1080p'], s.res, v => set({ res: v })),
+      lenSeg: seg(['5 s', '10 s', '15 s', '30 s', '60 s'], s.len + ' s', v => set({ len: parseInt(v) })),
+      summary: this.summary(), price: '$' + this.price().toFixed(2), eta: isVideo ? `about ${Math.max(2, Math.round(s.len / 4))} min` : 'about 20 s',
+      genLabel: s.runs.length ? 'Generate again' : 'Generate', generate: () => this.generate(),
+      resultRef: this.resultRef, hasTrx: !!s.trx, trx: s.trx || '', noRuns: !s.runs.length, ratioCss: this.ratioCss(s.size),
+      runs: s.runs.map(r => {
+        const w = r.status === 'working', late = r.status === 'late', done = r.status === 'done', v = r.kind === 'video', key = 'run' + r.id, armed = s.armed === key;
+        const upd = o => set({ runs: this.state.runs.map(x => x.id === r.id ? { ...x, ...o } : x) });
+        const sec = r.ticks * (v ? 11 : 4);
+        return { ...r, ratioCss: this.ratioCss(r.ratio), bd: late ? 'rgba(233,162,59,.3)' : 'rgba(255,255,255,.065)',
+          isWorking: w, isLate: late, isDone: done, isBusy: w || late, isCanceled: r.status === 'canceled', isImage: done && !v, isWorkingImage: w && !v, showStages: v && (w || late),
+          imgOp: done ? 1 : 0.28, imgFilter: done ? 'none' : 'blur(6px) saturate(.6)', barColor: late ? '#E9A23B' : '#1EF29A',
+          elapsed: Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), pct: Math.min(96, v ? Math.round(r.ticks / 18 * 100) : r.ticks * 20) + '%',
+          model: v ? 'Seedance 2.5' : 'Qwen Image 3 (2K)',
+          stages: this.STAGES.filter((_, i) => i !== 4 || r.hasDlg).map((l, i) => { const st = i < r.stage ? 'd' : i === r.stage ? 'c' : 'n'; return { l, mark: st === 'd' ? '✓' : '', fg: st === 'n' ? '#8593A0' : '#E8F1F2', w: st === 'c' ? 600 : 400, bd: st === 'd' ? '#38BDF8' : st === 'c' ? (late ? '#E9A23B' : '#1EF29A') : 'rgba(255,255,255,.16)', bg: st === 'd' ? '#38BDF8' : st === 'c' ? (late ? 'rgba(233,162,59,.3)' : 'rgba(30,242,154,.3)') : 'transparent' }; }),
+          canCancel: w && v && r.stage === 0, cancel: () => { upd({ status: 'canceled' }); this.toast('Canceled before it started · refunded by the provider'); },
+          check: () => { upd({ status: 'working', lateDone: true }); this.toast('Checked: the provider is finishing it now'); },
+          hasPosted: !!r.posted, post: () => this.openPost({ runId: r.id, img: r.img, title: r.title }),
+          download: () => this.toast('Download started'), canUpres: v && r.res !== '1080p', upres: () => this.toast('1080p render added to this session · ≈ $' + (parseInt(r.tag) * this.RATE['1080p']).toFixed(2)),
+          saveChar: () => { set({ mod: 'chars', charEd: { id: null, name: '', voice: '', photos: [{ src: r.img, label: 'Main' }], main: 0, ro: false } }); },
+          delLabel: armed ? 'Click again to delete' : 'Delete', delFg: armed ? '#FF5A5A' : '#A3AEB5', delBd: armed ? 'rgba(255,90,90,.5)' : 'transparent', del: () => this.arm(key, () => set({ runs: this.state.runs.filter(x => x.id !== r.id) })) };
+      }),
+      goLibrary: () => this.go('library'),
+
+      charCards: s.chars.map(c => ({ name: c.name, src: (c.photos[c.main] || {}).src || 'assets/s-real.jpg', meta: c.photos.length + (c.photos.length === 1 ? ' photo' : ' photos') + (c.mine ? '' : ' · shared'), voice: c.voice,
+        open: () => set({ charEd: { ...c, photos: [...c.photos], ro: !(c.mine || L >= 1) } }), use: () => this.useChar(c) })),
+      newChar: () => set({ charEd: { id: null, name: '', voice: '', photos: [], main: 0, ro: false } }),
+      importMd: () => this.toast('Import .md: every “## 1. Name” section becomes a character'),
+      charEdOpen: !!ed, closeCharEd: () => set({ charEd: null }), edTitle: ed ? (ed.id ? ed.name : 'New character') : '', edRO: !!ed && ed.ro, edCan, edExisting: !!ed && !!ed.id,
+      edName: ed ? ed.name : '', edVoice: ed ? ed.voice : '', onEdName: e => set({ charEd: { ...ed, name: e.target.value } }), onEdVoice: e => set({ charEd: { ...ed, voice: e.target.value } }),
+      edNoPhotos: !!ed && !ed.photos.length, addPhotoLabel: ed && ed.adding ? 'Adding…' : 'Add photos',
+      addPhoto: () => { if (ed.adding) return; set({ charEd: { ...ed, adding: true } }); setTimeout(() => { const e2 = this.state.charEd; if (e2) set({ charEd: { ...e2, adding: false, photos: [...e2.photos, { src: ['assets/t-ugc-review.jpg', 'assets/t-podcast-duo.jpg', 'assets/t-live-selling.jpg'][e2.photos.length % 3], label: e2.photos.length ? 'Photo ' + (e2.photos.length + 1) : 'Main' }] } }); }, 700); },
+      edPhotos: ed ? ed.photos.map((ph, i) => { const k = 'ph' + i, a = s.armed === k; return { src: ph.src, label: (i === ed.main ? '★ Main · ' : '') + ph.label, bd: i === ed.main ? 'rgba(30,242,154,.7)' : 'rgba(255,255,255,.1)', canMain: i !== ed.main,
+        setMain: () => { set({ charEd: { ...ed, main: i } }); this.toast('Main photo set'); }, delLabel: a ? 'Click again' : 'Delete', delFg: a ? '#FF5A5A' : '#A3AEB5', delBd: a ? 'rgba(255,90,90,.5)' : 'rgba(255,255,255,.09)',
+        del: () => this.arm(k, () => { const e2 = this.state.charEd; set({ charEd: { ...e2, photos: e2.photos.filter((_, j) => j !== i), main: 0 } }); }) }; }) : [],
+      edBusy: !!ed && !!ed.busy, edBusyOp: ed && ed.busy ? 0.55 : 1, edSaveLabel: ed ? (ed.busy ? 'Saving…' : ed.id ? 'Save' : 'Create character') : '',
+      saveChar: () => { if (ed.busy) return; if (!ed.name.trim()) return this.toast('Give the character a name'); set({ charEd: { ...ed, busy: true } });
+        setTimeout(() => { const e2 = this.state.charEd; if (!e2) return; const rec = { id: e2.id || 'c' + Date.now(), name: e2.name, voice: e2.voice, photos: e2.photos, main: e2.main, mine: e2.id ? (this.state.chars.find(c => c.id === e2.id) || {}).mine : true };
+          set({ chars: e2.id ? this.state.chars.map(c => c.id === e2.id ? rec : c) : [rec, ...this.state.chars], charEd: { ...rec, ro: false, busy: false } }); this.toast(e2.id ? 'Character saved' : 'Character created · you can use it in Create now'); }, 800); },
+      edUse: () => this.useChar(ed), edCanDelete: !!ed && !!ed.id && L >= 3, edDelLabel: s.armed === delCharKey ? 'Click again to delete' : 'Delete character', edDelBd: s.armed === delCharKey ? 'rgba(255,90,90,.6)' : 'rgba(255,90,90,.25)',
+      delChar: () => this.arm(delCharKey, () => { set({ chars: this.state.chars.filter(c => c.id !== ed.id), charEd: null }); this.toast('Character deleted'); }),
+
+      dlgQ: s.dlgQ, onDlgQ: e => set({ dlgQ: e.target.value }),
+      dlgPageRows: s.dlgs.filter(d => (d.name + d.text + d.lang).toLowerCase().includes(s.dlgQ.toLowerCase())).map(d => ({ name: d.name, lang: d.lang, cap: d.captions ? 'captions on' : 'no captions', secs: '≈ ' + this.secs(d.text) + ' s', text: d.text, open: () => set({ dlgEd: { ...d, ro: !(d.mine || L >= 1), fromCreate: false } }) })),
+      dlgEmpty: !s.dlgs.some(d => (d.name + d.text + d.lang).toLowerCase().includes(s.dlgQ.toLowerCase())),
+      newDlg: () => set({ dlgEd: { id: null, name: '', lang: 'English', text: '', captions: true, ro: false, fromCreate: false } }),
+      dlgEdOpen: !!de, closeDlgEd: () => set({ dlgEd: null }), dTitle: de ? (de.id ? (de.ro ? de.name : 'Edit dialogue') : 'New dialogue') : '', dRO: !!de && de.ro, dCan,
+      dName: de ? de.name : '', dLang: de ? de.lang : 'English', dText: de ? de.text : '', dCaps: !!de && de.captions, dCount: de ? de.text.length : 0, langs: this.LANGS,
+      onDName: e => set({ dlgEd: { ...de, name: e.target.value } }), onDLang: e => set({ dlgEd: { ...de, lang: e.target.value } }), onDText: e => set({ dlgEd: { ...de, text: e.target.value } }), onDCaps: e => set({ dlgEd: { ...de, captions: e.target.checked } }),
+      dSecs: de ? (de.text ? `About ${deSecs} s to say` : 'Speaking time shows here as you type') : '',
+      dFit: de ? (de.fromCreate ? (deFit ? `Fits your ${s.len} s video` : `Longer than your ${s.len} s video`) : '600 characters ≈ 40 s') : '', dFitColor: deFit ? '#38BDF8' : '#E9A23B',
+      dFitPct: de ? Math.min(100, Math.round(deSecs / (de.fromCreate ? s.len : 40) * 100)) + '%' : '0%',
+      dBusy: !!de && !!de.busy, dBusyOp: de && de.busy ? 0.55 : 1, dSaveLabel: de ? (de.busy ? 'Saving…' : de.fromCreate ? 'Save and use in this video' : 'Save') : '', dCloseLabel: de && de.ro ? 'Close' : 'Cancel',
+      saveDlg: () => { if (de.busy) return; if (!de.name.trim()) return this.toast('Give the dialogue a name'); if (!de.text.trim()) return this.toast('Write the lines that are spoken'); set({ dlgEd: { ...de, busy: true } });
+        setTimeout(() => { const d2 = this.state.dlgEd; if (!d2) return; const rec = { id: d2.id || 'd' + Date.now(), name: d2.name, lang: d2.lang, text: d2.text, captions: d2.captions, mine: d2.id ? (this.state.dlgs.find(x => x.id === d2.id) || {}).mine : true };
+          set({ dlgs: d2.id ? this.state.dlgs.map(x => x.id === d2.id ? rec : x) : [rec, ...this.state.dlgs], dlgEd: null, ...(d2.fromCreate ? { dlgId: rec.id, dlgList: false } : {}) }); this.toast(rec.name + (d2.fromCreate ? ' saved and picked for this video' : ' saved')); }, 700); },
+      dCanDelete: dCan && !!de.id, dDelLabel: s.armed === delDlgKey ? 'Click again to delete' : 'Delete', dDelBd: s.armed === delDlgKey ? 'rgba(255,90,90,.6)' : 'rgba(255,90,90,.25)',
+      delDlg: () => this.arm(delDlgKey, () => { set({ dlgs: this.state.dlgs.filter(x => x.id !== de.id), dlgEd: null, dlgId: s.dlgId === de.id ? null : s.dlgId }); this.toast('Dialogue deleted'); }),
+
+      libScope: L >= 3 ? 'All groups' : 'Main group',
+      viewSeg: seg(['Cards', 'Table'], s.lib.view, v => set({ lib: { ...s.lib, view: v } })), typeSeg: seg(['All', 'Video', 'Images'], s.lib.type, v => set({ lib: { ...s.lib, type: v } })),
+      libQ: s.lib.q, onLibQ: e => set({ lib: { ...s.lib, q: e.target.value } }), notPosted: s.lib.notPosted, toggleNotPosted: () => set({ lib: { ...s.lib, notPosted: !s.lib.notPosted } }),
+      npBd: chip(s.lib.notPosted).bd, npBg: chip(s.lib.notPosted).bg, npFg: s.lib.notPosted ? '#E8F1F2' : '#E8F1F2',
+      moreOpen: s.lib.more, moreLabel: s.lib.more ? 'Fewer filters' : 'More filters', toggleMore: () => set({ lib: { ...s.lib, more: !s.lib.more } }),
+      moreFilters: [['Made by', ['Anyone', 'Sample User', 'Team member']], ['Session', ['Any session', 'T261121-0007', 'T261119-0004']], ['Quality', ['Any quality', 'Draft', 'Standard', 'High']], ['Shape', ['Any shape', 'Portrait', 'Square', 'Landscape']], ['When', ['All time', 'Last 7 days', 'Last 30 days', 'Last 90 days']], ['Sort by', ['Newest first', 'Oldest first', 'Most expensive', 'Largest file', 'Most posted']],
+        ...(L >= 3 ? [['Group', ['All groups', 'Main group']], ['Model', ['Any model', 'Seedance 2.5', 'Qwen Image 3 (2K)']]] : [])].map(f => ({ l: f[0], opts: f[1] })),
+      libStats: `${lbl.length} of ${s.libItems.length} items · ${lbl.filter(i => i.kind === 'video').length} videos · ${lbl.filter(i => i.kind === 'image').length} images · ${lbl.filter(i => i.posted).length} posted`,
+      libCards: s.lib.view === 'Cards' && lbl.length > 0, libTable: s.lib.view === 'Table' && lbl.length > 0, libEmpty: !lbl.length, libShown: `Showing ${lbl.length} of ${lbl.length}`,
+      libRows: lbl.map(i => ({ ...i, isPosted: i.posted > 0, qFg: qCol(i.quality), qBd: qCol(i.quality) + '55', open: () => set({ lb: i.id }) })),
+      lbOpen: !!lbItem, closeLb: () => set({ lb: null }), lbImg: lbItem ? lbItem.img : '', lbTitle: lbItem ? lbItem.title : '', lbKind: lbItem ? 'Library · ' + lbItem.kind : '', lbTrx: lbItem ? 'Transaction ' + lbItem.trx : '',
+      lbMeta: lbItem ? [['Format', lbItem.tag], ['Quality', lbItem.quality], ['Made by', lbItem.by], ['Date', lbItem.date], ['Posted', lbItem.posted ? lbItem.posted + (lbItem.posted === 1 ? ' time' : ' times') : 'Not yet'], ...(L >= 3 ? [['Model', lbItem.kind === 'video' ? 'Seedance 2.5' : 'Qwen Image 3 (2K)']] : [])].map(m => ({ k: m[0], v: m[1] })) : [],
+      lbPos: lbItem ? (lbl.findIndex(x => x.id === lbItem.id) + 1) + ' / ' + lbl.length : '', lbPrev: () => this.lbMove(-1), lbNext: () => this.lbMove(1),
+      lbPostLabel: lbItem && lbItem.posted ? 'Post again' : 'Post', lbPost: () => this.openPost({ libId: lbItem.id, img: lbItem.img, title: lbItem.title }),
+      lbOpenTrx: () => { const v = lbItem.kind === 'video', pr = this.PRESETS.find(x => x.kind === lbItem.kind && x.img === lbItem.img) || this.PRESETS.find(x => x.kind === lbItem.kind && x.img);
+        set({ lb: null, mod: 'studio', step: 'form', kind: lbItem.kind, presetId: pr.id, trx: lbItem.trx, size: v ? '9:16' : '4:5', runs: [] }); this.toast(lbItem.trx + ' is open: the next Generate continues in it'); },
+      lbActions: lbItem ? [{ l: 'Download', go: () => this.toast('Download started') }, ...(lbItem.kind === 'video' ? [{ l: 'New captions', go: () => this.toast('New captions sheet: not drawn in this round') }, { l: 'Crop to 9:16', go: () => this.toast('Cropping… (about 1 min)') }] : [{ l: 'Save as character', go: () => set({ lb: null, mod: 'chars', charEd: { id: null, name: '', voice: '', photos: [{ src: lbItem.img, label: 'Main' }], main: 0, ro: false } }) }]),
+        ...(L >= 3 ? [{ l: s.armed === 'lbdel' ? 'Click again to delete' : 'Delete', danger: true, go: () => this.arm('lbdel', () => { set({ libItems: this.state.libItems.filter(x => x.id !== lbItem.id), lb: null }); this.toast('Deleted “' + lbItem.title + '”'); }) }] : [])].map(a => ({ ...a, fg: a.danger ? '#FF5A5A' : '#E8F1F2', bd: a.danger ? 'rgba(255,90,90,.3)' : 'rgba(255,255,255,.09)' })) : [],
+
+      postOpen: !!po, closePost: () => !(po && po.busy) && set({ post: null }), postPick: !!po && po.step === 'pick', postConfirm: !!po && po.step === 'confirm',
+      accounts: po ? this.ACCOUNTS.map(a => { const on = !!po.sel[a[0]]; return { platform: a[0], handle: a[1], on, mark: on ? '✓' : '', bd: on ? 'rgba(30,242,154,.55)' : 'rgba(255,255,255,.08)', bg: on ? 'rgba(30,242,154,.1)' : 'rgba(255,255,255,.03)', boxBd: on ? '#1EF29A' : 'rgba(255,255,255,.3)', boxBg: on ? '#1EF29A' : 'transparent', toggle: () => set({ post: { ...po, sel: { ...po.sel, [a[0]]: !on } } }) }; }) : [],
+      postCaption: po ? po.caption : '', onPostCaption: e => set({ post: { ...po, caption: e.target.value } }),
+      postReviewLabel: nSel ? `Review · ${nSel} ${nSel === 1 ? 'account' : 'accounts'}` : 'Tick at least one account', postReviewOp: nSel ? 1 : 0.45, postReview: () => nSel && set({ post: { ...po, step: 'confirm' } }),
+      postQuestion: `Post to ${nSel} ${nSel === 1 ? 'account' : 'accounts'} now?`, postWarn: 'This posts for real on ' + selAcc.map(a => a[0]).join(', ') + '.',
+      postImg: po ? po.img : '', postTitle: po ? po.title : '', postCaptionShown: po ? (po.caption || 'No caption') : '', postBusy: !!po && po.busy, postBusyOp: po && po.busy ? 0.55 : 1, postSendLabel: po && po.busy ? 'Posting…' : 'Post now',
+      postBack: () => set({ post: { ...po, step: 'pick' } }),
+      postSend: () => { if (po.busy) return; set({ post: { ...po, busy: true } }); const names = selAcc.map(a => a[0]).join(', ');
+        setTimeout(() => { const st = this.state; set({ post: null, runs: st.runs.map(r => r.id === po.runId ? { ...r, posted: 'Posted to ' + names + ' · just now' } : r), libItems: st.libItems.map(i => (i.id === po.libId || i.id === 'L' + po.runId) ? { ...i, posted: i.posted + nSel } : i) }); this.toast('Posted to ' + names); }, 1100); },
+
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

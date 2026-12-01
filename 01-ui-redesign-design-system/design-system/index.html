@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · media production website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080C;--bg2:#0B0C11;--panel:#101116;--modal:#0E0F14;
+  --text:#E8F1F2;--text2:#A3AEB5;--label:#8593A0;--ph:#64707A;
+  --accent:#1EF29A;--accent-text:#5CFFB8;--good:#38BDF8;--warn:#E9A23B;--bad:#FF5A5A;
+  --q-draft:#94A3B8;--q-std:#8FB0FF;--q-high:#5CFFB8;
+  --line:rgba(255,255,255,.065);--line2:rgba(255,255,255,.09);
+  --r-tag:6px;--r-seg:9px;--r-btn:12px;--r-input:14px;--r-card:20px;--r-dock:22px;
+  --f-head:Sora,system-ui,sans-serif;--f-body:Inter,system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{min-height:100vh;background:radial-gradient(900px 520px at 18% -8%,rgba(30,242,154,.12),transparent 60%),radial-gradient(700px 500px at 78% 8%,rgba(59,130,246,.16),transparent 60%),var(--bg);color:var(--text);font:400 13.5px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid rgba(30,242,154,.7);outline-offset:2px}
+::placeholder{color:var(--ph)}
+.wrap{max-width:1260px;margin:0 auto;padding:clamp(18px,3vw,48px)}
+nav.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(7,8,12,.82);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;padding-top:12px;padding-bottom:12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top b{font:600 15px var(--f-head);margin-right:14px}
+nav.top a{color:var(--text2);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500}
+nav.top a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.eb{font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+h1{font:600 clamp(28px,4.4vw,44px)/1.1 var(--f-head);letter-spacing:-.02em;margin-top:12px}
+h2{font:600 22px var(--f-head);letter-spacing:-.01em;margin:8px 0 6px}
+.lead{color:var(--text2);font-size:15px;max-width:780px;margin-top:12px}
+section{margin-top:44px;scroll-margin-top:70px}
+.hint{color:var(--label);font-size:12.5px;margin-bottom:16px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:var(--r-card);padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 30px 60px -30px rgba(0,0,0,.6)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mono{font:500 11px var(--f-mono);color:var(--label)}
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.s{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}
+.s:hover{border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+.s i{display:block;height:60px}
+.s b{display:block;font:500 12.5px var(--f-body);padding:9px 11px 0}
+.s code{display:block;font:500 11px var(--f-mono);color:var(--text2);padding:2px 11px 10px}
+/* type */
+.type>div{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
+.type>div:first-child{border-top:0}
+@media (max-width:640px){.type>div{grid-template-columns:1fr;gap:4px}}
+/* buttons */
+.btn{min-height:44px;padding:0 18px;border-radius:var(--r-btn);font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:rgba(255,255,255,.04);cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s,background .15s}
+.btn:hover{border-color:rgba(255,255,255,.2)}
+.btn:disabled{opacity:.55;cursor:default}
+.pri{background:linear-gradient(180deg,#5CFFB8,#1FD1C9);color:#03140C;font-weight:700;border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(30,242,154,.8)}
+.pri:hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -10px rgba(30,242,154,.95);border-color:rgba(255,255,255,.3)}
+.pri:active:not(:disabled){transform:translateY(1px)}
+.pri.lg{min-height:54px;border-radius:16px;font:700 15px var(--f-head);padding:0 32px}
+.acc{background:rgba(30,242,154,.1);border-color:rgba(30,242,154,.45);color:var(--accent-text)}
+.acc:hover{border-color:rgba(30,242,154,.7)}
+.btn.armed{color:var(--bad);border-color:rgba(255,90,90,.55);background:rgba(255,90,90,.08)}
+/* segmented, chips, tags */
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.seg button{min-height:40px;padding:0 16px;border-radius:var(--r-seg);border:0;background:none;color:var(--text2);font-weight:500;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.seg button small{font-size:10.5px;color:var(--label)}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.1);color:var(--text)}
+.seg button[aria-pressed=true] small{color:var(--text2)}
+.chip{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--text2);font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{border-color:rgba(30,242,154,.55);background:rgba(30,242,154,.14);color:var(--text)}
+.tag{font:500 10px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;padding:5px 7px;border-radius:var(--r-tag);border:1px solid;display:inline-block}
+.t-draft{color:var(--q-draft);border-color:rgba(148,163,184,.4)}.t-std{color:var(--q-std);border-color:rgba(143,176,255,.4)}.t-high{color:var(--q-high);border-color:rgba(92,255,184,.4)}
+.t-neutral{color:var(--text2);border-color:rgba(255,255,255,.14)}.t-acc{color:var(--accent-text);border-color:rgba(30,242,154,.45)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel)}
+.item b{display:block;font-weight:600;margin-bottom:8px}
+/* inputs */
+label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--text2)}
+.in{min-height:46px;border-radius:var(--r-input);border:1px solid var(--line2);background:rgba(255,255,255,.03);padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s;resize:vertical}
+.in:focus{border-color:rgba(30,242,154,.6);box-shadow:0 0 0 4px rgba(30,242,154,.12)}
+.in.bad{border-color:rgba(255,90,90,.6)}
+.counter{font:500 11px var(--f-mono);color:var(--label);align-self:flex-end}
+.err{color:var(--bad);font-size:12.5px}
+/* form blocks */
+.num{width:24px;height:24px;border-radius:8px;background:rgba(30,242,154,.14);color:var(--accent-text);font:500 11px var(--f-mono);display:grid;place-items:center;flex:none}
+.sec{display:flex;gap:10px;align-items:center;font:600 15px var(--f-head)}
+.slot{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.slot .th{width:60px;height:60px;border:1px dashed rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.03);display:grid;place-items:center;font:500 10px var(--f-mono);color:var(--ph);flex:none;overflow:hidden}
+.slot .th.on{border:1px solid rgba(30,242,154,.55);background:linear-gradient(135deg,#3B82F6,#1EF29A);color:#fff}
+.dock{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-radius:var(--r-dock);background:rgba(16,17,22,.88);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.11);padding:16px 18px 16px 22px;margin-top:20px}
+.price{font:600 22px var(--f-head)}
+/* states */
+.stage{display:grid;gap:9px}
+.stage div{display:flex;gap:10px;align-items:center;color:var(--text2)}
+.stage i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);flex:none;display:grid;place-items:center;font:700 10px var(--f-body);font-style:normal;color:#07130c}
+.stage .ok i{background:var(--good);border-color:var(--good)}.stage .ok{color:var(--text)}
+.stage .now i{border-color:var(--accent-text);background:rgba(30,242,154,.35)}.stage .now{color:var(--text);font-weight:600}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:14px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .8s linear}
+.late{border:1px solid rgba(233,162,59,.45);background:rgba(233,162,59,.08);border-radius:14px;padding:14px 16px;margin-top:14px}
+.late b{color:var(--warn);font-weight:600}
+.done{border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.07);border-radius:14px;padding:14px 16px;margin-top:14px;color:var(--good)}
+.refuse{border:1px solid rgba(255,90,90,.45);background:rgba(255,90,90,.07);border-radius:14px;padding:14px 16px;margin-top:10px}
+.refuse .eb{color:var(--bad)}
+mark{background:rgba(255,90,90,.25);color:#FFB3B3;padding:2px 6px;border-radius:6px}
+/* sheet, modal, toast */
+.scrim{position:fixed;inset:0;background:rgba(3,4,7,.62);backdrop-filter:blur(3px);z-index:20;display:none}
+.scrim.open{display:block}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--modal);border-left:1px solid rgba(255,255,255,.1);z-index:21;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 10px}
+.sheet header h3{font:600 20px var(--f-head)}
+.sheet .body{padding:10px 20px;display:grid;gap:16px;overflow:auto;flex:1}
+.sheet footer{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:10px}
+.sheet footer .btn{flex:1;min-height:48px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);opacity:0;pointer-events:none;width:min(520px,calc(100% - 28px));background:var(--modal);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-dock);z-index:21;padding:22px;transition:opacity .15s,transform .15s}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.acct{display:flex;align-items:center;gap:12px;min-height:54px;border:1px solid var(--line2);border-radius:14px;padding:0 14px;margin-top:10px;cursor:pointer}
+.acct input{width:18px;height:18px;accent-color:#1EF29A}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#1A1B21;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;z-index:40;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 20px 40px -20px #000}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.radius{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.radius div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:grid;place-items:end center;padding-bottom:8px;font:500 11px var(--f-mono);color:var(--text2)}
+footer.page{margin-top:60px;color:var(--label);font-size:12px}
+footer.page a{color:var(--accent-text)}
+</style></head>
+<body>
+<nav class="top"><div class="wrap"><b>Design system</b><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#buttons">Buttons</a><a href="#selectors">Selectors</a><a href="#form">Form</a><a href="#states">States</a><a href="#overlays">Overlays</a></div></nav>
+<main class="wrap">
+  <h1>Design system: media production website</h1>
+  <p class="lead">The design system behind the redesign of the Create, Characters, Dialogues and Library screens. Every colour, radius and font on this page comes from the CSS variables under Colour and Shape. The components work, so try them.</p>
+
+  <section id="colour"><h2>Colour</h2>
+    <p class="hint">Click a swatch to copy its value.</p>
+    <div class="sw" id="swatches"></div>
+  </section>
+
+  <section id="type"><h2>Typefaces</h2>
+    <p class="hint">Sora for headings, Inter for what people read and click, JetBrains Mono for facts: prices, IDs, tags.</p>
+    <div class="card type">
+      <div><span class="mono">Sora 600 · 26 page title</span><span style="font:600 26px var(--f-head);letter-spacing:-.02em">What do you want to make?</span></div>
+      <div><span class="mono">Sora 600 · 20 sheet title</span><span style="font:600 20px var(--f-head)">Edit character</span></div>
+      <div><span class="mono">Sora 600 · 15 section</span><span style="font:600 15px var(--f-head)">Who and what is in it</span></div>
+      <div><span class="mono">Inter 400 · 13.5/1.5 body</span><span>The form stays as it is, so you can adjust and try again.</span></div>
+      <div><span class="mono">Inter 600 · 13 button</span><span style="font-weight:600">Use in Create</span></div>
+      <div><span class="mono">Mono 500 · 10.5 eyebrow</span><span class="eb">You'll get</span></div>
+      <div><span class="mono">Mono 500 · 11 price, tag</span><span style="font:500 11px var(--f-mono)">from $0.62 · about 3 min · T261121-0008</span></div>
+    </div>
+  </section>
+
+  <section id="shape"><h2>Radius and focus</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="radius">
+          <div style="width:52px;height:52px;border-radius:var(--r-tag)">6</div>
+          <div style="width:60px;height:60px;border-radius:var(--r-seg)">9</div>
+          <div style="width:68px;height:68px;border-radius:var(--r-btn)">12</div>
+          <div style="width:78px;height:78px;border-radius:var(--r-input)">14</div>
+          <div style="width:92px;height:92px;border-radius:var(--r-card)">20</div>
+          <div style="width:106px;height:106px;border-radius:var(--r-dock)">22</div>
+        </div>
+        <p class="hint" style="margin:14px 0 0">Tags 6 · segment option 9 · buttons 12 · inputs 14 · cards 20 · dock and modals 22. Touch targets are at least 44 px.</p>
+      </div>
+      <div class="card">
+        <label class="f">Click or Tab into the field<input class="in" placeholder="Morning coffee"></label>
+        <p class="hint" style="margin:12px 0 0">Input focus: accent border at 60% plus a 4 px ring at 12%. Keyboard focus on any control: 2 px outline, offset 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="buttons"><h2>Buttons</h2>
+    <p class="hint">Save shows a busy state and cannot be pressed twice. Delete needs two clicks. Dark text on green is deliberate: white on #1EF29A is 1.48:1, #03140C is 12.8:1.</p>
+    <div class="card"><div class="row">
+      <button class="btn pri" id="saveBtn">Save</button>
+      <button class="btn">Library</button>
+      <button class="btn acc" id="useBtn">Use in Create</button>
+      <button class="btn" id="delBtn">Delete</button>
+      <button class="btn pri lg" id="bigBtn">Generate</button>
+    </div></div>
+  </section>
+
+  <section id="selectors"><h2>Segmented control, chips, tags</h2>
+    <p class="hint">Chips filter the sample items. Tags carry quality and status.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="row"><div class="seg" data-group="demoSize" role="group" aria-label="Size">
+          <button aria-pressed="true">9:16<small>phone</small></button><button aria-pressed="false">4:5<small>feed</small></button><button aria-pressed="false">1:1<small>square</small></button><button aria-pressed="false">16:9<small>wide</small></button>
+        </div></div>
+        <div class="row" style="margin-top:14px"><div class="seg" data-group="demoCap" role="group" aria-label="Caption style">
+          <button aria-pressed="true">Word by word</button><button aria-pressed="false">Full sentences</button><button aria-pressed="false">Podcast</button>
+        </div></div>
+        <p class="mono" style="margin-top:12px" id="segOut">Size 9:16 · captions Word by word</p>
+      </div>
+      <div class="card">
+        <div class="row" id="chips"></div>
+        <div class="items" id="items"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form"><h2>Create form and price dock</h2>
+    <p class="hint">Change any option: the summary and the total in the dock update. The price is one total for what is picked, using the per-second rates from the prototype.</p>
+    <div class="card" style="max-width:720px">
+      <div class="sec"><span class="num">1</span>Who and what is in it<span class="mono" style="margin-left:auto" id="imgCount">0 of 3 images</span></div>
+      <div class="slot"><div class="th" id="personTh">☺</div><div style="flex:1"><b>Person</b> <span style="color:var(--label)">· optional</span><div style="color:var(--text2);font-size:12.5px" id="personSub">Keeps the same face in every result</div></div><button class="btn acc" id="personBtn">Pick sample</button></div>
+      <div class="slot"><div class="th" id="logoTh">LOGO</div><div style="flex:1"><b>Logo</b> <span style="color:var(--label)">· optional</span><div style="color:var(--text2);font-size:12.5px">PNG, JPEG, WebP or SVG, up to 12 MB</div></div><button class="btn" id="logoBtn">Add sample</button></div>
+
+      <div class="sec" style="margin-top:22px"><span class="num">2</span>Describe the scene</div>
+      <p class="hint" style="margin:8px 0">Only the place and the action. Try typing the word “guaranteed” and press Generate.</p>
+      <label class="f"><textarea class="in" id="scene" rows="3" maxlength="400" placeholder="e.g. holding an iced latte at a window seat, soft morning light"></textarea><span class="counter" id="sceneCount">0/400</span></label>
+      <div id="sceneErr" class="err" hidden></div>
+      <div id="refusal" class="refuse" hidden>
+        <div class="eb">Not made · nothing was charged</div>
+        <p style="margin:8px 0 12px">The studio never makes content that promises guaranteed results or breaks platform rules, in any mode. Change the prompt and try again.</p>
+        <div class="row">Found: <mark id="refWord"></mark><button class="btn" id="removeWord" style="border-color:rgba(255,90,90,.45);color:#FFB3B3;background:rgba(255,90,90,.08)"></button></div>
+      </div>
+
+      <div class="sec" style="margin-top:22px"><span class="num">3</span>Format</div>
+      <div class="row" style="margin-top:12px">
+        <div class="seg" data-group="res" role="group" aria-label="Resolution"><button aria-pressed="false">480p</button><button aria-pressed="true">720p</button><button aria-pressed="false">1080p</button></div>
+        <div class="seg" data-group="len" role="group" aria-label="Length"><button aria-pressed="false">5 s</button><button aria-pressed="true">10 s</button><button aria-pressed="false">15 s</button><button aria-pressed="false">30 s</button></div>
+      </div>
+
+      <div class="dock">
+        <div><div class="eb">You'll get</div><div style="margin:4px 0" id="summary"></div><span class="price" id="price"></span> <span class="mono" id="eta"></span></div>
+        <button class="btn pri lg" id="genBtn">Generate</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="states"><h2>Render states</h2>
+    <p class="hint">Press Generate in the form above, or Start here. The run walks through the stages, goes late once (it never says “Failed”), and Check again finishes it.</p>
+    <div class="card" style="max-width:720px">
+      <div class="row" style="justify-content:space-between"><div><b id="runTitle">No run yet</b><div class="mono" id="runMeta">Press Start</div></div><button class="btn" id="startRun">Start</button></div>
+      <div class="stage" id="stages" style="margin-top:16px"></div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="late" id="late" hidden><b>Still rendering at the provider</b><p style="color:var(--text2);margin:6px 0 12px">It has not failed and nothing new is charged. We look again every 5 minutes.</p><button class="btn" id="checkAgain" style="border-color:rgba(233,162,59,.45);color:var(--warn);background:rgba(233,162,59,.1)">Check again</button></div>
+      <div class="done" id="done" hidden>Done · saved to your Library</div>
+    </div>
+  </section>
+
+  <section id="overlays"><h2>Sheet, modal, toast</h2>
+    <p class="hint">Escape closes the open one. The post dialog starts with nothing ticked and asks once more before posting.</p>
+    <div class="card"><div class="row">
+      <button class="btn" id="openSheet">Open character sheet</button>
+      <button class="btn pri" id="openPost">Post…</button>
+      <button class="btn" id="showToast">Show toast</button>
+    </div></div>
+  </section>
+
+  <footer class="page">Sample data only. Part of a portfolio piece: <a href="../">UI redesign and design system</a>.</footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-label="Edit character" role="dialog">
+  <header><h3>Edit character</h3><button class="btn" id="closeSheet" aria-label="Close">×</button></header>
+  <div class="body">
+    <label class="f">Name<input class="in" id="charName" maxlength="80" value="Nadia"></label>
+    <label class="f">Voice · how they sound when they talk<textarea class="in" rows="4" maxlength="400">Warm, clear voice of a woman in her thirties, calm and practical</textarea></label>
+    <p class="hint">Added to every video with this character. The language comes from the dialogue.</p>
+  </div>
+  <footer><button class="btn pri" id="sheetSave">Save</button><button class="btn acc" id="sheetUse">Use in Create</button></footer>
+</aside>
+<div class="modal" id="post" role="dialog" aria-label="Post">
+  <div id="postStep1">
+    <h3 style="font:600 20px var(--f-head)">Where should this go?</h3>
+    <label class="acct"><input type="checkbox" value="TikTok"> TikTok <span class="mono" style="margin-left:auto">@samplebrand</span></label>
+    <label class="acct"><input type="checkbox" value="Instagram"> Instagram <span class="mono" style="margin-left:auto">@samplebrand</span></label>
+    <label class="acct"><input type="checkbox" value="Threads"> Threads <span class="mono" style="margin-left:auto">@samplebrand</span></label>
+    <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" data-close>Cancel</button><button class="btn pri" id="postNext" disabled>Tick at least one account</button></div>
+  </div>
+  <div id="postStep2" hidden>
+    <h3 style="font:600 20px var(--f-head)" id="postQ"></h3>
+    <p style="color:var(--warn);margin-top:8px" id="postWarn"></p>
+    <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" id="postBack">Back</button><button class="btn pri" id="postNow">Post now</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const SW = [
+  ['Background','--bg'],['Background 2','--bg2'],['Panel','--panel'],['Modal','--modal'],
+  ['Accent','--accent'],['Accent text','--accent-text'],['Text','--text'],['Text 2','--text2'],
+  ['Label · 6.4:1','--label'],['Placeholder','--ph'],['Good','--good'],['Warning','--warn'],['Bad','--bad'],
+  ['Quality · Draft','--q-draft'],['Quality · Standard','--q-std'],['Quality · High','--q-high']
+];
+const css = getComputedStyle(document.documentElement);
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2800); }
+
+$('#swatches').innerHTML = SW.map(([n,v]) => { const hex=css.getPropertyValue(v).trim(); return `<button class="s" data-v="${v}" data-hex="${hex}"><i style="background:var(${v})"></i><b>${n}</b><code>${hex} · ${v}</code></button>`; }).join('');
+$('#swatches').addEventListener('click', e => { const b=e.target.closest('.s'); if(!b) return;
+  const txt=b.dataset.hex; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast('Copied '+txt),()=>toast(txt+' · copy blocked by the browser')); });
+
+// segmented controls
+const segVal = g => document.querySelector(`.seg[data-group="${g}"] [aria-pressed=true]`).childNodes[0].textContent.trim();
+document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b=e.target.closest('button'); if(!b) return;
+  seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); onChange();
+}));
+
+// chips + items
+const ITEMS=[['Barista review','Video','t-std'],['Iced coffee pour','Image','t-std'],['Street food night','Video','t-high'],['Studio portrait','Image','t-high'],['Sneaker orbit','Image','t-draft'],['Live selling clip','Video','t-draft']];
+const QN={'t-draft':'Draft','t-std':'Standard','t-high':'High'};
+const CH=['All','Video','Image'];let chip='All';
+function drawChips(){ $('#chips').innerHTML=CH.map(c=>`<button class="chip" aria-pressed="${c===chip}">${c}</button>`).join('');
+  $('#items').innerHTML=ITEMS.filter(i=>chip==='All'||i[1]===chip).map(i=>`<div class="item"><b>${i[0]}</b><span class="tag ${i[2]}">${QN[i[2]]}</span> <span class="tag t-neutral">${i[1]}</span></div>`).join(''); }
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; chip=b.textContent; drawChips();});
+drawChips();
+
+// buttons
+$('#saveBtn').onclick = e => { const b=e.currentTarget; b.disabled=true; b.textContent='Saving…'; setTimeout(()=>{b.disabled=false;b.textContent='Save';toast('Saved');},1200); };
+$('#useBtn').onclick = () => toast('Nadia is ready. They will be placed in the preset you pick.');
+let delT;
+$('#delBtn').onclick = e => { const b=e.currentTarget;
+  if(b.classList.contains('armed')){ clearTimeout(delT); b.classList.remove('armed'); b.textContent='Delete'; toast('Deleted (sample, nothing was removed)'); return; }
+  b.classList.add('armed'); b.textContent='Click again to delete'; delT=setTimeout(()=>{b.classList.remove('armed');b.textContent='Delete';},3000); };
+$('#bigBtn').onclick = () => document.getElementById('form').scrollIntoView({behavior:'smooth'});
+
+// form + dock
+const RATE={'480p':0.1177,'720p':0.2647,'1080p':0.6518};
+let person=false, logo=false;
+function onChange(){
+  $('#segOut').textContent=`Size ${segVal('demoSize')} · captions ${segVal('demoCap')}`;
+  const res=segVal('res'), len=parseInt(segVal('len'));
+  const n=(person?1:0)+(logo?1:0);
+  $('#imgCount').textContent=`${n} of 3 images`;
+  $('#summary').textContent=`1 video, ${len} s at ${res}, 9:16`+(person?' · with Nadia':'')+(logo?' · with logo':'');
+  $('#price').textContent='≈ $'+(RATE[res]*len).toFixed(2);
+  $('#eta').textContent=`about ${len<=10?3:len<=15?4:6} min · estimate`;
+}
+$('#personBtn').onclick=()=>{person=!person; $('#personTh').classList.toggle('on',person); $('#personTh').textContent=person?'N':'☺'; $('#personSub').textContent=person?'Nadia · keeps the same face':'Keeps the same face in every result'; $('#personBtn').textContent=person?'Remove':'Pick sample'; onChange();};
+$('#logoBtn').onclick=()=>{logo=!logo; $('#logoTh').classList.toggle('on',logo); $('#logoBtn').textContent=logo?'Remove':'Add sample'; onChange();};
+const scene=$('#scene');
+scene.addEventListener('input',()=>{ $('#sceneCount').textContent=scene.value.length+'/400'; $('#sceneErr').hidden=true;
+  if(!/guaranteed|sure-win/i.test(scene.value)){ $('#refusal').hidden=true; scene.classList.remove('bad'); } });
+$('#removeWord').onclick=()=>{ const w=$('#refWord').textContent; scene.value=scene.value.replace(new RegExp('\\s*'+w,'ig'),'').trim(); scene.dispatchEvent(new Event('input')); scene.focus(); };
+$('#genBtn').onclick=()=>{
+  if(!scene.value.trim()){ $('#sceneErr').textContent='Write a few words first so we know what to make.'; $('#sceneErr').hidden=false; scene.classList.add('bad'); scene.focus(); return; }
+  const m=scene.value.match(/guaranteed|sure-win/i);
+  if(m){ $('#refWord').textContent=m[0]; $('#removeWord').textContent='Remove “'+m[0]+'”'; $('#refusal').hidden=false; scene.classList.add('bad'); return; }
+  $('#genBtn').textContent='Generate again'; startRun($('#summary').textContent);
+  document.getElementById('states').scrollIntoView({behavior:'smooth'});
+};
+onChange();
+
+// run simulation
+const STAGES=['Waiting in line','Making the first frame','Rendering the video','Adding the voice','Finishing up'];
+let step=-1, timer=null, wentLate=false, trx=7;
+function drawStages(){ $('#stages').innerHTML=STAGES.map((s,i)=>`<div class="${i<step?'ok':i===step?'now':''}"><i>${i<step?'✓':''}</i>${s}</div>`).join(''); $('#bar').style.width=(Math.max(step,0)/STAGES.length*100)+'%'; }
+function tick(){
+  if(step===3 && !wentLate){ wentLate=true; clearInterval(timer); timer=null; $('#late').hidden=false; return; }
+  step++; drawStages();
+  if(step>=STAGES.length){ clearInterval(timer); timer=null; $('#bar').style.width='100%'; $('#done').hidden=false; $('#startRun').disabled=false; $('#startRun').textContent='Start again'; }
+}
+function startRun(meta){
+  clearInterval(timer); trx++; step=0; wentLate=false; $('#late').hidden=true; $('#done').hidden=true;
+  $('#runTitle').textContent='Talking head · T261121-'+String(trx).padStart(4,'0'); $('#runMeta').textContent=meta||'1 video, 10 s at 720p, 9:16';
+  $('#startRun').disabled=true; drawStages(); timer=setInterval(tick,1100);
+}
+$('#startRun').onclick=()=>startRun();
+$('#checkAgain').onclick=()=>{ $('#late').hidden=true; timer=setInterval(tick,700); tick(); };
+drawStages();
+
+// overlays
+function closeAll(){ ['#sheet','#post'].forEach(s=>$(s).classList.remove('open')); $('#scrim').classList.remove('open'); }
+function open(s){ closeAll(); $(s).classList.add('open'); $('#scrim').classList.add('open'); }
+$('#openSheet').onclick=()=>{open('#sheet'); setTimeout(()=>$('#charName').focus(),200);};
+$('#closeSheet').onclick=closeAll; $('#scrim').onclick=closeAll;
+$('#sheetSave').onclick=e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Saving…';setTimeout(()=>{b.disabled=false;b.textContent='Save';toast('Saved '+$('#charName').value);},900);};
+$('#sheetUse').onclick=()=>{closeAll(); toast($('#charName').value+' is ready in Create');};
+const boxes=[...document.querySelectorAll('#post input[type=checkbox]')];
+function resetPost(){ boxes.forEach(b=>b.checked=false); $('#postStep1').hidden=false; $('#postStep2').hidden=true; updPost(); }
+function updPost(){ const n=boxes.filter(b=>b.checked).length; const b=$('#postNext'); b.disabled=!n; b.textContent=n?`Review · ${n} account${n>1?'s':''}`:'Tick at least one account'; }
+boxes.forEach(b=>b.onchange=updPost);
+$('#openPost').onclick=()=>{resetPost(); open('#post');};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+$('#postNext').onclick=()=>{ const sel=boxes.filter(b=>b.checked).map(b=>b.value); $('#postQ').textContent=`Post to ${sel.length} account${sel.length>1?'s':''} now?`; $('#postWarn').textContent=`This posts for real on ${sel.join(', ')}.`; $('#postStep1').hidden=true; $('#postStep2').hidden=false; };
+$('#postBack').onclick=()=>{ $('#postStep1').hidden=false; $('#postStep2').hidden=true; };
+$('#postNow').onclick=e=>{ const b=e.currentTarget; b.disabled=true; b.textContent='Posting…'; setTimeout(()=>{ b.disabled=false; b.textContent='Post now'; closeAll(); toast('Posted (sample, nothing was sent)'); },1000); };
+$('#showToast').onclick=()=>toast('One toast at a time, bottom centre, 2.8 s');
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAll(); });
+</script>
+</body></html>
