@@ -20,4 +20,4 @@ Then open http://localhost:8000/. The prototype loads React from unpkg and fonts
 ## Notes
 
 - Brand names, people, client accounts and logos in the redesign are replaced with sample data.
-- Test status and screenshots: [links.md](links.md) and the `test-evidence/` folder in each piece.
+- Test screenshots: the `test-evidence/` folder in each piece.
