@@ -1,6 +1,6 @@
 # UI redesign and design system: media production website
 
-Redesign of the four most used screens of a media production website (an internal web app where an agency team and its clients make AI images and short AI videos, keep them in a shared library and post them to social accounts). Dark theme, desktop and phone.
+Redesign of the four most used screens of a media production website (an internal web app where a content team and its clients make AI images and short AI videos, keep them in a shared library and post them to social accounts). Dark theme, desktop and phone.
 
 Brand names, people and client data were replaced with neutral sample data for this portfolio. The app is shown here as "Media Studio".
 
@@ -29,7 +29,7 @@ The audit of the live screens found 15 problems. The main ones:
 - The library had 9 dropdown filters plus two rows of chips, while most users only need type, search and "not posted yet".
 - Posting ticked every connected account by default and posted at once.
 
-Users are the agency team and its clients. Many are not technical and have never written an AI prompt. Desktop and phone matter equally.
+Users are the content team and its clients. Many are not technical and have never written an AI prompt. Desktop and phone matter equally.
 
 Direction chosen: fix what exists, keep every current function, and keep the server as it is.
 
